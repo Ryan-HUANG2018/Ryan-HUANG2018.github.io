@@ -2,7 +2,7 @@
 layout: simulation
 title: Transition to chaos in a collapsible channel
 description: A 2D channel with two elastic wall segments — depending on Re and the wall mass, the walls stay still or oscillate periodically, through period-doubling, quasi-periodically or chaotically.
-importance: 0 # SIM-02
+importance: 0
 category: FSI methods
 tags: ["2D", "FSI", "Collapsible channel"]
 stack: ["LBM", "Immersed boundary", "FDM", "OpenMP", "MPI", "C++"]
