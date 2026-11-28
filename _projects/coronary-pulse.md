@@ -2,7 +2,7 @@
 layout: simulation
 title: Pulsatile flow in a coronary artery tree
 description: Pulsatile flow rates at the outlets of the left and right coronary branches over successive cardiac cycles.
-importance: -0.6 # SIM-02, right of the retinal card (Ryan, 2026-11-29)
+importance: -0.3 # SIM-03, swapped with the C++ port (Ryan, 2026-11-29)
 category: Cardiovascular
 tags: ["3D", "Haemodynamics"]
 stack: ["OpenFOAM", "ANSYS Fluent", "Windkessel outlets", "Automated workflow", "C++"]
