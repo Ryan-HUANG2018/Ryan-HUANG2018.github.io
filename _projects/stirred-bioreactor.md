@@ -2,7 +2,7 @@
 layout: simulation
 title: Mixing and cell lifelines in a stirred bioreactor
 description: A Rushton-turbine stirred tank from 21 L to 21 m³ — mean flow, power number, mixing time, a rotating-impeller LES, and the substrate that cells see as they travel through a fed-batch culture.
-importance: 0.5 # SIM-03, after the collapsible channel; placement not yet confirmed by Ryan
+importance: 0.5 # SIM-07, after the collapsible channel; placement not yet confirmed by Ryan
 category: Bioprocess
 tags: ["3D", "Stirred tank", "RANS", "LES", "Lagrangian cells"]
 stack: ["OpenFOAM", "LES", "MPI", "Automated workflow"]
