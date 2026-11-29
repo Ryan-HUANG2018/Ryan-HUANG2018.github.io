@@ -2,7 +2,7 @@
 layout: simulation
 title: Mechanical heart valve leaflet in pulsatile flow
 description: A rigid valve leaflet swings open and shut in pulsatile flow past an aortic sinus — validated against experiment, then applied to supravalvular aortic stenosis.
-importance: 5
+importance: -0.1 # SIM-05 (Ryan, 2026-11-29)
 category: Cardiovascular
 tags: ["2D", "FSI", "Heart valve"]
 stack: ["LBM", "Immersed boundary", "FDM", "Fortran"]
