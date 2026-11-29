@@ -2,7 +2,7 @@
 layout: simulation
 title: A red blood cell squeezing through a microchannel constriction
 description: A deformable capsule or red blood cell passes through a narrow constriction, with Newtonian or viscoelastic fluid inside and outside the membrane.
-importance: -0.2 # SIM-04 (Ryan, 2026-11-29)
+importance: -0.2 # SIM-05 (Ryan, 2026-11-29)
 category: Cardiovascular
 also: [Multiphase] # two fluids separated by the membrane (Ryan picked this, 2026-11-28)
 tags: ["3D", "FSI", "Two-fluid", "Viscoelastic", "Red blood cell"]

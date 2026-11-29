@@ -1633,6 +1633,13 @@ a.rh-news-item:hover .rh-news-text {
   }
 }
 
+// Figures drawn on the dark plot background (#070B12), e.g. the stirred-bioreactor plots: no white card
+.rh-figs.is-dark img {
+  padding: 0;
+  background: #070b12;
+  border: 1px solid var(--rh-border);
+}
+
 .rh-figs.is-single.is-narrow {
   img,
   figcaption {
