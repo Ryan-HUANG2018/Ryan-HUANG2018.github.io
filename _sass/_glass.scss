@@ -592,18 +592,98 @@ body {
       display: none;
     }
 
-    > span:first-child::before {
-      content: "+ ";
-      color: var(--rh-accent);
+    // Title and caption on the left, a "Show all" pill with a chevron on the right
+    align-items: center;
+    flex-wrap: nowrap;
+    transition: background-color 0.2s ease;
+
+    > span:nth-child(2) {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, var(--rh-accent) 6%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--rh-accent);
+      outline-offset: -2px;
     }
   }
 
   &[open] > summary {
     border-bottom: 1px solid var(--rh-glass-line);
+  }
+}
 
-    > span:first-child::before {
-      content: "− ";
+.rh-toolkit > summary .rh-toolkit-toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-accent);
+}
+
+.rh-toolkit-toggle-text::before {
+  content: attr(data-closed);
+}
+
+.rh-toolkit-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--rh-accent);
+  border-radius: 50%;
+  color: var(--rh-accent);
+  background: color-mix(in srgb, var(--rh-accent) 12%, transparent);
+  transition:
+    transform 0.25s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.rh-toolkit > summary:hover .rh-toolkit-toggle-icon {
+  background: var(--rh-accent);
+  color: var(--rh-bg);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--rh-accent) 45%, transparent);
+}
+
+.rh-toolkit[open] {
+  .rh-toolkit-toggle-text::before {
+    content: attr(data-open);
+  }
+
+  .rh-toolkit-toggle-icon {
+    transform: rotate(180deg);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .rh-toolkit > summary {
+    flex-wrap: wrap;
+
+    > span:nth-child(2) {
+      order: 3;
+      flex-basis: 100%;
     }
+  }
+
+  .rh-toolkit-toggle-text {
+    display: none;
   }
 }
 
