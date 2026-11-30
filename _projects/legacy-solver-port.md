@@ -68,19 +68,6 @@ The C++ code uses only the standard library, plus OpenMP for the parallel build.
 
 **What the port taught me about the old code.** Bit-for-bit matching makes small effects visible. In one test, a round-off-level change in the inlet flux (about 2 × 10⁻⁷ relative) grew to a pressure difference of about 1.5% after 100 steps. A plausible, not yet confirmed, cause is the stopping test of the iterative (SOR) solvers: they stop when the largest single update falls below a fixed threshold, so one sweep more or less can depend on round-off. Similarly, the same source compiled with two gfortran versions on two operating systems differs in the fourth significant figure at a monitored node after 100 steps. Any future change to the numerics will therefore be judged against tolerances of this size; only the faithful port is held to bitwise identity.
 
-## Verification: flow through a stenosis
-
-Bitwise identity shows that the port is the same solver; it does not show that the solver is right on a new problem. After the port, two extensions were added: the solver can now run meshes other than the original bend, and it has an incremental pressure-correction scheme, whose steady solution does not depend on the time step. As a first test of both, it was run on the steady flow through a 75% (by area) cosine stenosis at Reynolds number 500, a standard case with a direct numerical simulation (DNS) by Varghese, Frankel and Fischer (_J. Fluid Mech._ 582, 2007). For the verification appendix of my [retinal blood flow study]({{ '/projects/retinal-arterial/' | relative_url }}), the same case was also run with OpenFOAM and ANSYS Fluent, on hexahedral meshes with the same nodes, so that three independent codes could be compared with the DNS.
-
-<div class="rh-figs is-single">
-  <figure>
-    <img src="{{ '/assets/img/legacy-solver-port/stenosis-re500.png' | relative_url }}" alt="Wall shear stress along the stenosed tube, centreline velocity and velocity profiles downstream of the throat at Reynolds number 500, from the C++ finite element solver, OpenFOAM and Fluent, compared with DNS data" loading="lazy">
-    <figcaption>Steady flow through a 75% stenosis at Re = 500. (a, b) Axial wall shear stress, normalised by the upstream Poiseuille value, along the tube and around the throat; (c) centreline velocity; (d) velocity profiles 1, 2.5, 4, 5 and 6 diameters downstream of the throat. Lines: the C++ finite element solver (FE), OpenFOAM and Fluent on two meshes (L1, L2); circles: DNS of Varghese et al. (2007), digitised from their figures.</figcaption>
-  </figure>
-</div>
-
-On the base mesh (524,720 nodes), the C++ solver ends the recirculation zone 10.97 diameters downstream of the throat, against about 11 in the DNS and 11.4–11.5 in the two finite-volume codes, and its velocity profiles agree with the DNS as closely as theirs do. The hardest quantity is the narrow wall shear stress peak just upstream of the throat: on the base mesh the C++ solver gives 31.2 times the Poiseuille value, 6% below the finite-volume codes (about 33), and on a finer mesh at the throat it comes within about 1–2% of them. In the Stokes regime (Re = 0.1), the pressure drops of the three codes agree within 0.4%.
-
 ## The 2021 paper: does the inlet waveform shape matter?
 
 With a bifurcation version of the same code (not yet ported), we simulated pulsatile non-Newtonian flow in an idealised artery bifurcation with a non-planar daughter branch (254,448 elements). Three inlet waveforms with the same mean velocity drove the flow: a simplified waveform A, and two characteristic waveforms B and C, which peak later in the cycle and fluctuate during diastole.

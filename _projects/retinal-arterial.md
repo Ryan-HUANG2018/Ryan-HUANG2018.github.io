@@ -66,3 +66,18 @@ Changing the outlet condition moves flow between branches rather than scaling it
 </div>
 
 In the prescribed-split runs, several outlet flows do not match the outlet radii, which produces very large pressure drops and high wall shear stress in a few terminal branches. This is being checked before the results are published.
+
+## Verification
+
+The flow solver was checked on a standard case: steady flow through a 75% (by area) cosine stenosis, for which Varghese, Frankel and Fischer (_J. Fluid Mech._ 582, 2007) published a direct numerical simulation (DNS) at Reynolds number 500. The OpenFOAM runs use the discretisation schemes, linear solvers and inlet boundary condition of the network runs, with a Newtonian fluid as in the DNS. The same case was solved independently with ANSYS Fluent and with my own finite element solver ([ported from my master's research]({{ '/projects/legacy-solver-port/' | relative_url }})), on meshes with the same nodes, so that three codes could be compared with each other and with the DNS.
+
+<div class="rh-figs is-single">
+  <figure>
+    <img src="{{ '/assets/img/retinal-arterial/stenosis-re500.png' | relative_url }}" alt="Wall shear stress along the stenosed tube, centreline velocity and velocity profiles downstream of the throat at Reynolds number 500, from OpenFOAM, Fluent and a finite element solver, compared with DNS data" loading="lazy">
+    <figcaption>Steady flow through a 75% stenosis at Re = 500. (a, b) Axial wall shear stress, normalised by the upstream Poiseuille value, along the tube and around the throat; (c) centreline velocity; (d) velocity profiles 1, 2.5, 4, 5 and 6 diameters downstream of the throat. Lines: my finite element solver (FE), OpenFOAM and Fluent on two meshes (L1, L2); circles: DNS of Varghese et al. (2007), digitised from their figures.</figcaption>
+  </figure>
+</div>
+
+At Re = 500, OpenFOAM and Fluent agree closely on the finer mesh: the wall shear stress peak differs by 0.2%, the end of the recirculation zone by 0.02 diameters and the pressure drop by 0.1%. All three codes end the recirculation zone 11.0–11.5 diameters downstream of the throat (DNS: about 11) and match the DNS velocity profiles about equally well. The finite-volume codes put the narrow wall shear stress peak just upstream of the throat at about 33 times the Poiseuille value; the DNS paper reports more than 30.
+
+The retinal network itself is in the Stokes regime, so the case was also run at Re = 0.1. There the pressure drops of the three codes agree within 0.4%, and the throat wall shear stress of OpenFOAM and Fluent within 0.25%. Lubrication theory gives a pressure drop about 3% lower, most likely because the constriction is too steep for its slowly varying assumption.
