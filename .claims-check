@@ -3,4 +3,3 @@
 scopes: all
 ignore: assets/**
 ignore: docs/**   # design references, excluded from the published site
-ignore: _projects/cold-plate-cht.md   # owner decision 2026-12-01: CHT cold-plate showcase published before Ryan's own rerun; remove this line once he has rerun it and denylist S63 is updated
