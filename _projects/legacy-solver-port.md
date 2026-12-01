@@ -66,7 +66,31 @@ The C++ code uses only the standard library, plus OpenMP for the parallel build.
   </figure>
 </div>
 
-**What the port taught me about the old code.** Bit-for-bit matching makes small effects visible. In one test, a round-off-level change in the inlet flux (about 2 × 10⁻⁷ relative) grew to a pressure difference of about 1.5% after 100 steps. A plausible, not yet confirmed, cause is the stopping test of the iterative (SOR) solvers: they stop when the largest single update falls below a fixed threshold, so one sweep more or less can depend on round-off. Similarly, the same source compiled with two gfortran versions on two operating systems differs in the fourth significant figure at a monitored node after 100 steps. Any future change to the numerics will therefore be judged against tolerances of this size; only the faithful port is held to bitwise identity.
+**What the port taught me about the old code.** Bit-for-bit matching makes small effects visible. In one test, a round-off-level change in the inlet flux (about 2 × 10⁻⁷ relative) grew to a pressure difference of about 1.5% after 100 steps. A plausible cause is the stopping test of the iterative (SOR) solvers: they stop when the largest single update falls below a fixed threshold, so one sweep more or less can depend on round-off. This is not yet confirmed, but the Womersley test below shows how weak this stopping test is. Similarly, the same source compiled with two gfortran versions on two operating systems differs in the fourth significant figure at a monitored node after 100 steps. Any future change to the numerics will therefore be judged against tolerances of this size; only the faithful port is held to bitwise identity.
+
+## After the port: new meshes, faster solvers, validation
+
+Since the faithful port was finished, I have been extending it. Each new method is an option in the input file. With the default settings the code still reproduces the gfortran build of the original 90° bend program bit for bit, which a regression test checks.
+
+- **Imported meshes.** The solver now reads unstructured tetrahedral meshes from Gmsh (and, in a first version, Fluent mesh files), with any number of outlets, and writes the flow field and the wall shear stress for ParaView. Its first imported case is an [intracranial aneurysm from a public database]({{ '/projects/intracranial-aneurysm/' | relative_url }}).
+- **Linear solvers.** The original code solves every linear system by SOR and stops when the largest single update falls below a fixed threshold. The new options solve to a relative residual instead: conjugate gradients for the pressure equation, preconditioned by smoothed-aggregation algebraic multigrid; conjugate gradients for the mass-matrix systems; and BiCGStab for the non-symmetric momentum equations, all in double precision. On the 127,000-node aneurysm mesh, three cardiac cycles solved to this accuracy would take 2–4 days on four cores with a plain diagonal preconditioner; with these solvers, which also allow a six times larger time step, they take an estimated four hours.
+- **Incremental pressure correction.** The original projection scheme has a splitting error proportional to the time step, so even a steady solution depends on the time step: in the stenosis case below, the peak wall shear stress fell from 34.8 to 33.0 times the upstream Poiseuille value when the step was halved. An incremental pressure correction with a consistent stabilisation term removes this: the steady result no longer depends on the time step and agrees with the original scheme extrapolated to zero time step within 0.1%.
+- **Thread-independent results.** Every parallel sum is done in a fixed order, so the new solvers give bit-identical results whatever the number of threads.
+
+**Validation.** Each case is run twice, with the original settings and with the new ones, against a reference:
+
+- _Steady pipe flow (Poiseuille)._ With the original settings, on the finest of three meshes, the velocity error is 0.2% of the peak velocity and the wall shear stress is 2.1% low; with the new settings and a quadratic fit of the velocity near the wall, the wall shear stress is 0.75% high. Both errors decrease as the mesh is refined.
+- _Pulsatile pipe flow (Womersley)._ With the new settings the wall shear stress agrees with the exact solution to 0.28% (rms) for a sinusoidal inflow and to 0.50% for waveform A of the 2021 paper below, on the finest mesh. With the original settings the error is 11–36% for the sinusoidal inflow (3.6–6.2% for waveform A), and in both cases it grows as the mesh is refined: the pressure SOR often stops after a single sweep. On the coarsest mesh, replacing only the pressure solver brings the pressure-gradient error from 29% down to 0.44%.
+- _Steady flow through a 75% stenosis at Re = 500._ Against the direct numerical simulation of Varghese et al. (2007), the recirculation zone ends 11.0 diameters downstream of the throat (DNS: about 11). This case is also my cross-check of OpenFOAM and Fluent, shown on the [retinal network page]({{ '/projects/retinal-arterial/' | relative_url }}).
+
+<div class="rh-figs is-single">
+  <figure>
+    <img src="{{ '/assets/img/legacy-solver-port/womersley-wave-a.png' | relative_url }}" alt="Womersley flow driven by waveform A: velocity profiles at four instants, pressure gradient, wall shear stress and centreline velocity over a cycle, from the solver with the original and the new settings, compared with the exact solution" loading="lazy">
+    <figcaption>Pulsatile pipe flow driven by waveform A (Womersley number 7, Re = 893). (a) Velocity profiles at four instants; (b) pressure gradient, (c) wall shear stress and (d) centreline velocity over the last cycle. Circles: exact solution; (a) new settings only; (b–d) red: new settings (finest mesh), blue dashed: original settings (middle mesh). fem3d is the name of the C++ code.</figcaption>
+  </figure>
+</div>
+
+When I first validated the code against experiments, the agreement was only fair. The Womersley results suggest, though they do not prove, that part of the reason may have been the original pressure solver rather than the physical model. The 90° bend validation against the experiments of Gijsen et al. will be repeated with the new settings.
 
 ## The 2021 paper: does the inlet waveform shape matter?
 
