@@ -17,7 +17,7 @@ params:
   - { label: Pressure solver, value: CG + algebraic multigrid }
   - { label: Pressure iterations per step, value: "330–1200 → 13" }
   - { label: "WSS error, pulsatile pipe (finest mesh)", value: "36% → 0.28%" }
-  - { label: "Three cycles, 127k nodes", value: "2–4 days → 3.7 h" }
+  - { label: "Three cycles, 127k nodes, 4 cores", value: "2–4 days → 3.7 h" }
 ---
 
 ## Starting point
