@@ -1,14 +1,14 @@
 ---
 layout: simulation
 title: Blood flow in a retinal arterial network
-description: Steady non-Newtonian CFD in an 82-segment retinal arterial tree reconstructed from a glaucomatous fundus image, comparing two outlet boundary conditions.
+description: Steady non-Newtonian CFD in an 82-segment retinal arterial tree reconstructed from a normal-eye fundus image, comparing two outlet boundary conditions.
 importance: -1 # SIM-01: first and the large card (Ryan, 2026-11-28)
 featured: true # large card on the homepage (Ryan, 2026-11-28)
 category: Cardiovascular
 tags: ["3D", "Haemodynamics", "Image-based"]
 stack: ["OpenFOAM"]
 summary: >
-  Blood flow through the retinal arterial tree of one glaucomatous eye, reconstructed from a public fundus photograph.
+  Blood flow through the retinal arterial tree of one normal eye, taken from a public fundus image dataset.
   The same geometry and the same total inflow are solved with two outlet conditions, a prescribed Murray flow-split and
   equal outlet pressure, to see how much the predicted flow, pressure and wall shear stress depend on that choice.
   Manuscript in preparation.
@@ -23,7 +23,7 @@ params:
 
 ## Setup
 
-The arterial tree was segmented from a glaucomatous colour fundus photograph in the public High-Resolution Fundus (HRF) image database and mapped onto a spherical surface. The network has 82 segments and 42 outlets, with mean segment radii from about 9 to 84 µm.
+The arterial tree was taken from the manual artery annotation of a normal eye in the public LES-AV fundus image dataset (6 µm per pixel) and mapped onto a spherical surface. The network has 82 segments and 42 outlets, with mean segment radii from about 9 to 84 µm.
 
 Blood is modelled as a non-Newtonian fluid whose apparent viscosity depends on the local vessel diameter (Fåhræus–Lindqvist effect). The steady flow is solved with a custom OpenFOAM solver built on simpleFoam, which adds wall shear stress and per-segment post-processing. Seven inflow levels, matched to intraocular pressures from 13 to 40 mmHg, are run for each outlet condition.
 
