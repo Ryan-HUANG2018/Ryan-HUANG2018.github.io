@@ -4,6 +4,8 @@
   for a second study on the same page.
   Params: variants (list of { name, src, mp4, poster, min, max }), variant_label, colorbar,
   media_aspect, t_end; see the front-matter notes in _layouts/simulation.liquid.
+  hover: true = the video plays only while the pointer is over the player (the play button still works,
+  e.g. on touch screens); default autoplay.
 {% endcomment %}
 {% assign sp_variants = include.variants %}
 {% assign sp_first = sp_variants | first %}
@@ -57,7 +59,7 @@
       style="aspect-ratio: {{ include.media_aspect }}"
     {% endif %}
   >
-    {% include sim_media.liquid src=sp_first.src mp4=sp_first.mp4 poster=sp_first.poster %}
+    {% include sim_media.liquid src=sp_first.src mp4=sp_first.mp4 poster=sp_first.poster hover=include.hover %}
     {% if sp_colorbar %}
       <div class="rh-colorbar rh-mono" aria-hidden="true">
         {% if sp_colorbar.label -%}
