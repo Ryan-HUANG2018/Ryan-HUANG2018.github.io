@@ -8,8 +8,8 @@ tags: ["2D", "FSI", "Heart valve"]
 stack: ["LBM", "Immersed boundary", "Windkessel outlets", "C++"]
 summary: >
   A two-dimensional bileaflet mechanical heart valve at the entrance of an aortic root with a sinus on each wall. A
-  physiological pressure pulse drives the flow, and the two rigid leaflets open and close under the fluid torque alone.
-  The hinges either turn freely or carry a torsion spring and a damper. Tracer particles carried by the flow are
+  physiological pressure pulse drives the flow, and the two rigid leaflets open and close under the torque of the flow;
+  in one of the two cases each hinge also carries a torsion spring and a damper. Tracer particles carried by the flow are
   coloured by the stress they experience. Simulated with my immersed boundary–lattice Boltzmann solver. Manuscript in
   preparation.
 thumbnail: assets/video/bileaflet-valve/preview.webm
@@ -38,7 +38,7 @@ params:
 
 ## Setup
 
-Blood flows through a two-dimensional channel of width _D_ with a sinus on each wall, an idealised aortic root. Each sinus is a circular arc of radius _D_ with a rounded downstream transition. The valve is two rigid leaflets of length 0.57*D*, one hinged on each wall at the upstream edge of its sinus. Each leaflet turns only under the torque of the flow, between a closed stop at about 30° and an open stop at 85°, with the angle measured from the direction normal to the channel.
+Blood flows through a two-dimensional channel of width _D_ with a sinus on each wall, an idealised aortic root. Each sinus is a circular arc of radius _D_ with a rounded downstream transition. The valve is two rigid leaflets of length 0.57*D*, one hinged on each wall at the upstream edge of its sinus. Each leaflet turns under the torque of the flow, plus the spring and damper torque when the hinge carries one, between a closed stop at about 30° and an open stop at 85°, with the angle measured from the direction normal to the channel.
 
 The inlet is driven by a physiological left-ventricular pressure waveform, and the outlet is a three-element Windkessel model, so the flow rate and the leaflet motion are both results of the simulation. The Reynolds number, based on the peak section-mean velocity _U_ and the channel width _D_, is 750.
 
