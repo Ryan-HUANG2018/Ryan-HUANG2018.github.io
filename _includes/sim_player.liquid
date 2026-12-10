@@ -1,0 +1,87 @@
+{% comment %}
+  Video player of a simulation page: variant buttons, the video and the play/seek bar.
+  Used by _layouts/simulation.liquid for the page's own videos, and inside a page's text
+  for a second study on the same page.
+  Params: variants (list of { name, src, mp4, poster, min, max }), variant_label, colorbar,
+  media_aspect, t_end; see the front-matter notes in _layouts/simulation.liquid.
+{% endcomment %}
+{% assign sp_variants = include.variants %}
+{% assign sp_first = sp_variants | first %}
+{% assign sp_colorbar = include.colorbar %}
+{% assign show_name = true %}
+{% if sp_first.name == blank or sp_first.name contains '[' %}{% assign show_name = false %}{% endif %}
+<figure class="rh-player" data-rh-player data-t-end="{{ include.t_end }}">
+  {% if sp_variants.size > 1 or show_name %}
+    <div class="rh-player-bar rh-mono">
+      {% if sp_variants.size > 1 %}
+        <div class="rh-player-variants" role="group" aria-label="{{ include.variant_label | default: 'variant' }}">
+          {% for v in sp_variants %}
+            {% assign v_min = v.min | default: sp_colorbar.min %}
+            {% assign v_max = v.max | default: sp_colorbar.max %}
+            <button
+              type="button"
+              class="rh-variant{% if forloop.first %} is-active{% endif %}"
+              aria-pressed="{{ forloop.first }}"
+              data-name="{{ v.name }}"
+              data-src="{{ v.src | relative_url }}"
+              {% if v.mp4 %}
+                data-mp4="{{ v.mp4 | relative_url }}"
+              {% endif %}
+              {% if v.poster %}
+                data-poster="{{ v.poster | relative_url }}"
+              {% endif %}
+              {% if v_min %}
+                data-min="{{ v_min }}"
+              {% endif %}
+              {% if v_max %}
+                data-max="{{ v_max }}"
+              {% endif %}
+            >
+              {{ v.name }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if show_name %}
+        <span class="rh-player-caption">
+          {%- if include.variant_label %}{{ include.variant_label }}: {% endif -%}
+          <span data-rh-variant-name>{{ sp_first.name }}</span>
+        </span>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <div
+    class="rh-player-media{% if include.media_aspect %} has-aspect{% endif %}"
+    {% if include.media_aspect %}
+      style="aspect-ratio: {{ include.media_aspect }}"
+    {% endif %}
+  >
+    {% include sim_media.liquid src=sp_first.src mp4=sp_first.mp4 poster=sp_first.poster %}
+    {% if sp_colorbar %}
+      <div class="rh-colorbar rh-mono" aria-hidden="true">
+        {% if sp_colorbar.label -%}
+          <span class="rh-colorbar-label">{{ sp_colorbar.label }}</span>
+        {%- endif %}
+        <span data-rh-min>{{ sp_first.min | default: sp_colorbar.min }}</span>
+        <span class="rh-colorbar-ramp{% if sp_colorbar.map %} rh-map-{{ sp_colorbar.map }}{% endif %}"></span>
+        <span data-rh-max>{{ sp_first.max | default: sp_colorbar.max }}</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="rh-player-controls rh-mono">
+    <button type="button" class="rh-play" aria-label="Play or pause" data-rh-play>
+      <svg class="rh-icon-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M3 2 L12 7 L3 12 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+      </svg>
+      <svg class="rh-icon-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M4 2 V12 M10 2 V12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <div class="rh-progress" data-rh-seek><div class="rh-progress-fill" data-rh-progress></div></div>
+    {% if include.t_end %}
+      <span>t* = <span data-rh-time>0.00</span> / {{ include.t_end }}</span>
+    {% endif %}
+  </div>
+</figure>

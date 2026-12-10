@@ -48,98 +48,10 @@ layout: default
   </header>
 
   {% if variants %}
-    {% assign show_name = true %}
-    {% if first_variant.name == blank or first_variant.name contains '[' %}{% assign show_name = false %}{% endif %}
-    <figure class="rh-player" data-rh-player data-t-end="{{ page.t_end }}">
-      {% if variants.size > 1 or show_name %}
-        <div class="rh-player-bar rh-mono">
-          {% if variants.size > 1 %}
-            <div class="rh-player-variants" role="group" aria-label="{{ page.variant_label | default: 'variant' }}">
-              {% for v in variants %}
-                {% assign v_min = v.min | default: colorbar.min %}
-                {% assign v_max = v.max | default: colorbar.max %}
-                <button
-                  type="button"
-                  class="rh-variant{% if forloop.first %} is-active{% endif %}"
-                  aria-pressed="{{ forloop.first }}"
-                  data-name="{{ v.name }}"
-                  data-src="{{ v.src | relative_url }}"
-                  {% if v.mp4 %}
-                    data-mp4="{{ v.mp4 | relative_url }}"
-                  {% endif %}
-                  {% if v.poster %}
-                    data-poster="{{ v.poster | relative_url }}"
-                  {% endif %}
-                  {% if v_min %}
-                    data-min="{{ v_min }}"
-                  {% endif %}
-                  {% if v_max %}
-                    data-max="{{ v_max }}"
-                  {% endif %}
-                >
-                  {{ v.name }}
-                </button>
-              {% endfor %}
-            </div>
-          {% endif %}
-          {% if show_name %}
-            <span class="rh-player-caption">
-              {%- if page.variant_label %}{{ page.variant_label }}: {% endif -%}
-              <span data-rh-variant-name>{{ first_variant.name }}</span>
-            </span>
-          {% endif %}
-        </div>
-      {% endif %}
-
-      <div
-        class="rh-player-media{% if page.media_aspect %} has-aspect{% endif %}"
-        {% if page.media_aspect %}
-          style="aspect-ratio: {{ page.media_aspect }}"
-        {% endif %}
-      >
-        {% include sim_media.liquid src=first_variant.src mp4=first_variant.mp4 poster=first_variant.poster %}
-        {% if colorbar %}
-          <div class="rh-colorbar rh-mono" aria-hidden="true">
-            {% if colorbar.label -%}
-              <span class="rh-colorbar-label">{{ colorbar.label }}</span>
-            {%- endif %}
-            <span data-rh-min>{{ first_variant.min | default: colorbar.min }}</span>
-            <span class="rh-colorbar-ramp{% if colorbar.map %} rh-map-{{ colorbar.map }}{% endif %}"></span>
-            <span data-rh-max>{{ first_variant.max | default: colorbar.max }}</span>
-          </div>
-        {% endif %}
-      </div>
-
-      <div class="rh-player-controls rh-mono">
-        <button type="button" class="rh-play" aria-label="Play or pause" data-rh-play>
-          <svg class="rh-icon-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M3 2 L12 7 L3 12 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
-          </svg>
-          <svg class="rh-icon-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-            <path d="M4 2 V12 M10 2 V12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
-          </svg>
-        </button>
-        <div class="rh-progress" data-rh-seek><div class="rh-progress-fill" data-rh-progress></div></div>
-        {% if page.t_end %}
-          <span>t* = <span data-rh-time>0.00</span> / {{ page.t_end }}</span>
-        {% endif %}
-      </div>
-    </figure>
+    {% include sim_player.liquid variants=variants variant_label=page.variant_label colorbar=colorbar media_aspect=page.media_aspect t_end=page.t_end %}
   {% endif %}
 
-  {% capture params_html %}
-    {%- for p in page.params -%}
-      {%- unless p.value contains '[' or p.label contains '[' -%}
-        <div class="rh-sim-param">
-          <div class="rh-param-label">{{ p.label | upcase }}</div>
-          <div class="rh-sim-param-value">{{ p.value }}</div>
-        </div>
-      {%- endunless -%}
-    {%- endfor -%}
-  {% endcapture %}
-  {% if params_html != blank %}
-    <section class="rh-sim-params rh-mono">{{ params_html }}</section>
-  {% endif %}
+  {% include sim_params.liquid params=page.params %}
 
   {% if page.stack %}
     <section class="rh-sim-stack rh-mono" aria-label="Toolkit">
