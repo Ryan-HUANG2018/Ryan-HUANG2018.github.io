@@ -1,17 +1,17 @@
 ---
 layout: simulation
-title: "Mechanical heart valves: one leaflet and two"
-description: Rigid valve leaflets swing open and shut in pulsatile flow past an aortic sinus — one leaflet validated against experiment and applied to supravalvular aortic stenosis, then a bileaflet valve with rigid or spring hinges.
+title: Mechanical heart valves in pulsatile flow
+description: Rigid valve leaflets swing open and shut in pulsatile flow past the aortic sinus — a single leaflet validated against experiment, a model of supravalvular aortic stenosis, then a bileaflet valve with rigid or spring-and-damper hinges.
 importance: -0.1 # SIM-06 (Ryan, 2026-11-29); the bileaflet study joined this page (Ryan, 2026-12-10)
 category: Cardiovascular
 tags: ["2D", "FSI", "Heart valve"]
 stack: ["LBM", "Immersed boundary", "FDM", "Windkessel outlets", "Fortran", "C++"]
 summary: >
-  Two-dimensional simulations of rigid mechanical heart-valve leaflets that open and close under the torque of the
-  blood flow, with my immersed boundary–lattice Boltzmann solver. The first study, a single leaflet, validates the solver
-  against the experiment of Stijnen et al. (2004) and applies it to supravalvular aortic stenosis. The second follows the
-  two leaflets of a bileaflet valve through a scaled physiological pressure pulse, with rigid or spring-loaded hinges
-  and tracer particles coloured by the stress they experience.
+  Two-dimensional simulations of rigid mechanical heart-valve leaflets in pulsatile flow, with my immersed
+  boundary–lattice Boltzmann solver. The first study validates the solver on a single leaflet against the experiment of
+  Stijnen et al. (2004) and applies it to an idealised model of supravalvular aortic stenosis. The second follows the two
+  leaflets of a bileaflet valve through a scaled physiological pressure pulse, with rigid or spring-and-damper hinges and
+  tracer particles coloured by the stress they experience.
 thumbnail: assets/video/bileaflet-valve/preview.webm
 thumbnail_poster: assets/video/bileaflet-valve/preview.jpg
 single:
@@ -51,7 +51,7 @@ bileaflet:
     - { label: Method, value: IB–LBM (D2Q9 MRT) }
 ---
 
-## One leaflet: validation and supravalvular aortic stenosis
+## Validation and supravalvular aortic stenosis
 
 A rigid mechanical heart-valve leaflet, hinged at the entrance of an aortic sinus, is driven open and shut by a pulsatile inflow. Its motion is not prescribed: the leaflet rotates under the torque of the blood flow. This is the benchmark experiment of Stijnen et al. (2004), which I used to validate my immersed boundary–lattice Boltzmann solver for heart valves before applying it to an idealised model of supravalvular aortic stenosis. From our 2024 Australasian Fluid Mechanics Conference paper.
 
@@ -118,7 +118,7 @@ Huang, Q., Li, Z. & Li, Z. (2024). Numerical analysis of aortic valve dynamics i
 
 Stijnen, J.M.A., de Hart, J., Bovendeerd, P.H.M. & van de Vosse, F.N. (2004). Evaluation of a fictitious domain method for predicting dynamic response of mechanical heart valves. _Journal of Fluids and Structures_ 19(6), 835–850. [doi:10.1016/j.jfluidstructs.2004.04.007](https://doi.org/10.1016/j.jfluidstructs.2004.04.007)
 
-## Two leaflets: a bileaflet valve with rigid or spring hinges
+## A bileaflet valve with rigid or spring-and-damper hinges
 
 A two-dimensional bileaflet mechanical heart valve at the entrance of an aortic root with a sinus on each wall. A physiological pressure pulse, scaled to Re 750, drives the flow, and the two rigid leaflets open and close under the torque of the flow; in one of the two cases each hinge also carries a torsion spring and a damper. Tracer particles carried by the flow are coloured by the stress they experience. Manuscript in preparation.
 
