@@ -13,10 +13,10 @@
     });
   };
 
-  // Simulation cards play their preview only while hovered or focused.
+  // Simulation cards, and players marked hover, play only while hovered or focused.
   const initHoverPlay = () => {
     document.querySelectorAll("video[data-rh-hover-play]").forEach((video) => {
-      const card = video.closest(".rh-card") || video;
+      const card = video.closest(".rh-card, .rh-player") || video;
       const play = () => {
         if (!reduceMotion.matches) video.play().catch(() => {});
       };
