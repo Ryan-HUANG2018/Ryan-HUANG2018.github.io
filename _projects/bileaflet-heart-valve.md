@@ -1,7 +1,7 @@
 ---
 layout: simulation
 title: Bileaflet mechanical heart valve in an aortic root
-description: Two leaflets of a bileaflet mechanical heart valve open and close in pulsatile flow, with a plain hinge or a spring-and-damper hinge, shown with tracer particles coloured by the stress they experience.
+description: Two leaflets of a bileaflet mechanical heart valve open and close in pulsatile flow, with a rigid (spring-free) hinge or a spring-and-damper hinge, shown with tracer particles coloured by the stress they experience.
 importance: -0.03 # SIM-09, after the solver numerics page; placement not yet confirmed by Ryan
 category: Cardiovascular
 tags: ["2D", "FSI", "Heart valve"]
@@ -40,7 +40,7 @@ params:
 
 Blood flows through a two-dimensional channel of width _D_ with a sinus on each wall, an idealised aortic root. Each sinus is a circular arc of radius _D_ with a rounded downstream transition. The valve is two rigid leaflets of length 0.57*D*, one hinged on each wall at the upstream edge of its sinus. Each leaflet turns under the torque of the flow, plus the spring and damper torque when the hinge carries one, between a closed stop at about 30° and an open stop at 85°. The angle is measured from the cross-stream direction: 0° across the channel, 90° along it. At the closed stop the two tips are 0.02*D* apart, so some blood leaks back through the valve in diastole.
 
-The inlet is driven by a left-ventricular pressure waveform and the outlet is a three-element Windkessel model, so the flow rate and the leaflet motion are both results of the simulation. The waveform and the outlet parameters are scaled from a physiological heartbeat so that the Strouhal number _D_/(_UT_) = 0.027 and the pressures relative to *ρU*² keep their physiological values, where _U_ is the peak section-mean velocity of that heartbeat and _T_ its period. The Reynolds number _Re_ = _UD_/_ν_ is reduced to 750, about a tenth of the physiological value; the simulated peak inflow is about 1.13–1.14 _UD_. The particle stresses are therefore compared between the two hinges, not with physiological thresholds.
+The inlet is driven by a left-ventricular pressure waveform and the outlet is a three-element Windkessel model, so the flow rate and the leaflet motion are both results of the simulation. The waveform and the outlet parameters are scaled from a physiological heartbeat so that the Strouhal number _D_/(_UT_) = 0.027 and the pressures relative to *ρU*² keep their physiological values, where _U_ is the peak section-mean velocity of the physiological flow and _T_ the period of the waveform. The Reynolds number _Re_ = _UD_/_ν_ is reduced to 750, about a tenth of the physiological value; the simulated peak inflow is about 1.13–1.14 _UD_. The particle stresses are therefore compared between the two hinges, not with physiological thresholds.
 
 Two hinges are compared:
 
