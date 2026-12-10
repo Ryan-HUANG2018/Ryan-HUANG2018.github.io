@@ -1,0 +1,17 @@
+{% comment %}
+  Parameter cards of a simulation page (2–4 cards). Values written as [placeholders] are not shown.
+  Params: params (list of { label, value }).
+{% endcomment %}
+{% capture params_html %}
+  {%- for p in include.params -%}
+    {%- unless p.value contains '[' or p.label contains '[' -%}
+      <div class="rh-sim-param">
+        <div class="rh-param-label">{{ p.label | upcase }}</div>
+        <div class="rh-sim-param-value">{{ p.value }}</div>
+      </div>
+    {%- endunless -%}
+  {%- endfor -%}
+{% endcapture %}
+{% if params_html != blank %}
+  <section class="rh-sim-params rh-mono">{{ params_html }}</section>
+{% endif %}

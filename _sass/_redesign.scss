@@ -1381,6 +1381,17 @@ a.rh-news-item:hover .rh-news-text {
     color: var(--rh-accent);
   }
 
+  // A player, parameter cards and subsections inside the text, for a page with two studies
+  > .rh-player,
+  > .rh-sim-params {
+    margin: 24px 0;
+  }
+
+  > h3 {
+    margin: 28px 0 12px;
+    font-size: 20px;
+  }
+
   mjx-container[display="true"] {
     display: block;
     padding: 18px 20px;
