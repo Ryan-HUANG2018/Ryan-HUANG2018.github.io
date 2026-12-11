@@ -39,7 +39,7 @@ params:
   - { label: Reynolds number, value: "5 × 10⁴" }
   - { label: Mesh, value: "0.16–0.77 M cells" }
   - { label: Turbulence, value: "k–ε (MRF) · WALE LES" }
-  - { label: Solver, value: OpenFOAM }
+  - { label: Solver, value: "OpenFOAM · ANSYS Fluent" }
 ---
 
 ## Setup
