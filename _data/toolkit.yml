@@ -43,11 +43,11 @@
         - { label: PoF 2023 (Ma et al.), url: "https://doi.org/10.1063/5.0165614" }
     - { name: OpenMP, key: OpenMP }
     - { name: MPI, key: MPI }
-    # GPU: fem3d GPU port (G0–G6 merged 2026-12-10), knowledge-base projects/fem3d-solver/PROJECT_STATE.md §3A
+    # GPU: fem3d GPU port (G0–G6 done 2026-12-10); ai-profile S145, fem3d-solver docs/gpu-parallel-notes.md §10
     - {
-        name: GPU,
+        name: GPU (CUDA),
         key: GPU,
-        note: "GPU port of my C++ finite element blood-flow solver, with my own kernels: the whole time step runs on the GPU (NVIDIA V100, NCI Gadi)",
+        note: "CUDA port of my C++ finite element blood-flow solver: hand-written kernels, the whole time step runs on the GPU, and short Newtonian test runs match the CPU output byte for byte when both sum in the same order (NVIDIA V100, NCI Gadi)",
       }
     - { name: Python, note: "post-processing and analysis" }
     - { name: MATLAB, note: "data processing and analysis" }
