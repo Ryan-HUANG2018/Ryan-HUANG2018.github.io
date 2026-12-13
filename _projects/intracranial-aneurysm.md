@@ -26,42 +26,42 @@ The geometry is case C0006 of the AneuX morphology database: an internal carotid
 - **Blood.** Newtonian, density 1050 kg/m³, viscosity 3.5 mPa·s.
 - **Inlet.** A synthetic internal-carotid-like flow waveform (mean flow 4.5 mL/s, one cycle per second) with a Womersley profile; Reynolds number 434 and Womersley number 2.7 based on the mean inlet velocity and the 3.96 mm inlet diameter. **The waveform was not measured for this patient.**
 - **Outlets and wall.** Zero pressure at the three outlets; rigid, no-slip walls.
-- **Time.** 20,000 time steps per cardiac cycle, two cycles. The figures show the second cycle; time-averaged wall shear stress (TAWSS) and the oscillatory shear index (OSI) are computed from 40 samples over it. The second cycle differs from the first by 0.4% in the area-averaged wall shear stress at peak systole.
-- **Cost.** 15 hours on 8 CPU cores for the two cycles.
+- **Time.** 20,000 time steps per cardiac cycle, three cycles from rest. The figures show the third cycle; time-averaged wall shear stress (TAWSS) and the oscillatory shear index (OSI) are computed from 40 samples over it. Over the whole vessel wall, the area-averaged TAWSS of the third cycle differs from the second by 0.14%. On the aneurysm dome it does not settle to that level: its area-averaged TAWSS was 12.5, 12.2 and 12.6 Pa in the second, third and fourth cycles (the fourth restarted from the end of the third, which may itself have disturbed the flow), so it varies by 2–3% from one cycle to the next.
+- **Cost.** 2 hours 41 minutes on one NVIDIA V100 GPU of the NCI Gadi supercomputer for the three cycles; the same mesh took 15 hours on 8 CPU cores for two cycles.
 
 ## Results
 
-<div class="rh-figs is-single">
+<div class="rh-figs is-single is-dark">
   <figure>
     <img src="{{ '/assets/img/intracranial-aneurysm/tawss.jpg' | relative_url }}" alt="Time-averaged wall shear stress on the whole vessel and on a close-up of the aneurysm dome" loading="lazy">
     <figcaption>Time-averaged wall shear stress. Left: the whole vessel, inlet at the bottom; right: close-up of the aneurysm dome and the outlet branches.</figcaption>
   </figure>
 </div>
 
-Over the whole vessel wall, the area-averaged TAWSS is 14.0 Pa. The aneurysm dome is lower, 12.6 Pa against 14.2 Pa on the rest of the vessel, and 10% of its area is below 5.8 Pa. The highest values are on the curved parent artery next to the neck and in the outlet branches.
+Over the whole vessel wall, the area-averaged TAWSS is 14.0 Pa. The aneurysm dome is lower, 12.2 Pa against 14.2 Pa on the rest of the vessel, and 10% of its area is below 5.3 Pa (5.8 Pa in the fourth cycle). Because of the cycle-to-cycle variation above, the dome average is uncertain by a few per cent and its low-shear area by more. The highest values are on the curved parent artery next to the neck and in the outlet branches.
 
-<div class="rh-figs is-single">
+<div class="rh-figs is-single is-dark">
   <figure>
     <img src="{{ '/assets/img/intracranial-aneurysm/wss_systole.jpg' | relative_url }}" alt="Wall shear stress at peak systole on the whole vessel and the aneurysm dome" loading="lazy">
     <figcaption>Wall shear stress at peak systole (t/T = 0.15); the colour scale is capped at 50 Pa.</figcaption>
   </figure>
 </div>
 
-<div class="rh-figs is-single">
+<div class="rh-figs is-single is-dark">
   <figure>
     <img src="{{ '/assets/img/intracranial-aneurysm/wss_diastole.jpg' | relative_url }}" alt="Wall shear stress in diastole on the whole vessel and the aneurysm dome" loading="lazy">
     <figcaption>Wall shear stress in diastole (t/T = 0.70), on the same colour scale.</figcaption>
   </figure>
 </div>
 
-<div class="rh-figs is-single">
+<div class="rh-figs is-single is-dark">
   <figure>
     <img src="{{ '/assets/img/intracranial-aneurysm/osi.jpg' | relative_url }}" alt="Oscillatory shear index on the whole vessel and the aneurysm dome" loading="lazy">
     <figcaption>Oscillatory shear index: 0 when the wall shear stress keeps one direction over the cycle, 0.5 when it reverses half of the time.</figcaption>
   </figure>
 </div>
 
-The shear stress is mostly one-directional: OSI is above 0.2 on 1.2% of the wall, and more than a quarter of that area lies on the dome, in a few small patches on its right-hand edge (up to 0.48) and in a narrow band near the neck. The ring-like bands on the thin distal branches remain when the mesh is refined, so they probably come from small undulations of the reconstructed surface rather than from the mesh; this has not been checked.
+The shear stress is mostly one-directional: OSI is above 0.2 on 1.2% of the wall, and more than a quarter of that area lies on the dome, in a few small patches on its upper right-hand edge and near the neck. The ring-like bands on the thin distal branches remain when the mesh is refined, so they probably come from small undulations of the reconstructed surface rather than from the mesh; this has not been checked.
 
 ## How much the mesh matters
 
@@ -81,7 +81,7 @@ Wall shear stress is the velocity gradient at the wall, so it needs small cells 
   </figure>
 </div>
 
-The isotropic meshes give the same pattern but much lower values: relative to mesh C, the TAWSS over the whole wall is 30.5% and 21.5% lower, on the dome 39.2% and 28.7% lower, and the dome's peak-systole shear stress 50.7% and 44.2% lower. From mesh B to mesh C, the area-averaged shear stress over the whole wall changes by less than 0.5%, so it is mesh-independent at that level. On the dome it still changes by 5–8%; I estimate, without having computed it, that one more refinement might move it by a few percent.
+The isotropic meshes give the same pattern but much lower values: relative to mesh C (all in the second cycle of the CPU runs), the TAWSS over the whole wall is 30.5% and 21.5% lower, on the dome 39.2% and 28.7% lower, and the dome's peak-systole shear stress 50.7% and 44.2% lower. From mesh B to mesh C, the area-averaged shear stress over the whole wall changes by less than 0.5%, so it is mesh-independent at that level. On the dome it still changes by 5–8%; I estimate, without having computed it, that one more refinement might move it by a few percent.
 
 ## Limitations
 
