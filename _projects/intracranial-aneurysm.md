@@ -5,7 +5,7 @@ description: Wall shear stress and oscillatory shear in a saccular aneurysm of t
 importance: -0.05 # SIM-07, after the heart valve; placement not yet confirmed by Ryan
 category: Cardiovascular
 tags: ["3D", "FEM", "Haemodynamics", "Image-based"]
-stack: ["FEM", "OpenMP", "C++"]
+stack: ["FEM", "OpenMP", "GPU", "C++"]
 summary: >
   Pulsatile blood flow through a saccular aneurysm at the top of the internal carotid siphon, a geometry from the
   open AneuX morphology database. The case was run with the C++ finite element solver ported from my master's
