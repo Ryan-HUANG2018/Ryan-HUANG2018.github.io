@@ -125,7 +125,7 @@ window.STUDY = (() => {
     window.SITE = say(window.SITE); window.SITE.room = LAYOUT; ["#hint", "#ltxt"].forEach(k => { const e = document.querySelector(k); e.textContent = k === "#ltxt" ? LAYOUT.loading : say(e.textContent); });
     Y.init = (t, r, s) => { init(t, r, s); T = t; L = Y.lib; r.toneMappingExposure = 1.05; }; Y.room = room; Object.assign(Y.props, P); Y.avatar = () => av("sweater");
     Y.sun = s => { s.color.set("#FFD3A6"); s.position.set(7, 15, 9); s.shadow.radius = 7; s.shadow.bias = -.0004; s.shadow.normalBias = .035; const n = phone() ? 2048 : 4096; s.shadow.mapSize.set(n, n); Object.assign(s.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11 }); };
-    Y.light = (nk, hemi, sun, st) => { const d = 1 - nk; hemi.color.set("#FFD9B0"); hemi.groundColor.set("#5A2A18"); hemi.intensity = .16 + d * .2; sun.color.set(nk > .5 ? "#FFD9B8" : "#FFF1E2"); sun.intensity = .4 + d * .8; (st.warm || []).forEach(l => { l.intensity = l.userData.k * (.35 + nk * .75) * (st.flick || 1); }); L.mats.forEach(m => { m.envMapIntensity = m.userData.env * (.2 + d * .28); }); }; }
+    Y.light = (nk, hemi, sun, st) => { const d = 1 - nk; hemi.color.set("#FFD9B0"); hemi.groundColor.set("#5A2A18"); hemi.intensity = .16 + d * .2; sun.color.set(nk > .5 ? "#FFD9B8" : "#FFF1E2"); sun.intensity = .4 + d * .8; (st.warm || []).forEach(l => { l.intensity = l.userData.k * (.35 + nk * .75) * (st.flick || 1); }); L.mats.forEach(m => { m.envMapIntensity = m.userData.env * (.2 + d * .28); if (m.userData.glow) m.emissiveIntensity = m.userData.glow * (.62 + d * .25); }); }; }
   if (on) use(); button();
   return { on };
 })();
