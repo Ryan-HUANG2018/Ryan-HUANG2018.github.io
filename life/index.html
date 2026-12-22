@@ -471,6 +471,18 @@ body.flat #gl,body.flat #labels{display:none}
 /* 触屏：钢琴键上的电脑键盘字母、键盘提示藏起来，换成触屏提示 */
 .touch-only{display:none}
 @media (hover:none) and (pointer:coarse){.piano .w,.piano .b{font-size:0}.kbd-only{display:none}.touch-only{display:inline}}
+/* ---------- 场景切换 / 暖光书房 ---------- */
+.roombtn{height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--ui-glass);color:var(--ui-fg);font-weight:600;font-size:13px;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.roombtn i{font-style:normal;margin-right:5px}
+.roombtn:hover,.langbtn:hover{background:var(--lime);color:var(--ink)}
+.hero p,.hero .hi{text-shadow:0 0 6px var(--sky),0 0 12px var(--sky),0 0 20px var(--sky)}
+body.study{--sky:#2B1A12;--lime:#F2C46B;--ui-fg:#F8EBD8;--ui-glass:rgba(66,38,24,.72);background:radial-gradient(circle at 56% 42%,#5A3522 0,#2B1A12 48%,#150C08 100%)}
+body.study.night{--sky:#1A0F0A;background:radial-gradient(circle at 56% 42%,#3A2115 0,#1A0F0A 50%,#0C0705 100%)}
+body.study #loader{background:radial-gradient(circle at 50% 45%,#4A2B1B 0,#1A0F0A 70%);color:#F8EBD8}
+body.study .hero .hi{color:var(--lime)}
+body.study .hero h1 mark{color:var(--lime);background:none}
+@media (max-width:1280px) and (min-width:761px){.nav{max-width:calc(100vw - 470px)}.nav button{padding:8px 11px}.nav button small{display:none}.hero p{max-width:330px;opacity:1}}
+@media (max-width:760px){.roombtn{padding:0 12px}.roombtn span{display:none}.roombtn i{margin:0;font-size:16px}.topbar{gap:8px;padding-left:14px;padding-right:12px}.topbar .tools{gap:6px}.logo b{font-size:23px}}
 </style>
 </head>
 <body>
@@ -990,6 +1002,7 @@ window.SITE = {
 </script>
 <!-- ========= 以下是程序，一般不用改 ========= -->
 <script src="yard.js"></script>
+<script src="study.js"></script>
 <script src="i18n.js"></script>
 <script>
 "use strict";
@@ -1139,7 +1152,7 @@ const RENDER = {
     const socs = `<div class="socs">${(d.social || []).map(a => `<${a.u ? `a href="${esc(a.u)}" target="_blank" rel="noopener"` : "div"} class="soc" style="--bg:${esc(a.bg || "#1C2342")};--fg:${esc(a.fg || "#fff")}"><span class="ic">${esc(a.icon || a.t.charAt(0))}</span><div><h4>${esc(a.t)}</h4><div class="hd">${esc(a.h || "")}</div><p>${esc(a.d || "")}</p></div><span class="go">${a.u ? "↗" : a.soon ? "即将开通" : ""}</span></${a.u ? "a" : "div"}>`).join("")}</div>`;
     const mail = d.email ? `<div class="mail">${icon("mail").replace("<svg", '<svg width="22" height="22"')}<b>${esc(d.email)}</b><button type="button" id="copymail">复制邮箱</button></div>` : "";
     if (m.style === "cards") return head(m) + mail + `<div style="height:16px"></div>` + socs;
-    return head(m) + `<div class="ct"><div><div class="paper" id="paper"></div>${mail}</div>${socs}</div><p style="margin-top:28px;font-size:13px;opacity:.7">这个院子用 <a href="https://github.com/Debra2559/3d-room-website" target="_blank" rel="noopener">3d-room-website</a> 模板搭建，作者 Debra。3D 引擎是 three.js（MIT）。</p>`;
+    return head(m) + `<div class="ct"><div><div class="paper" id="paper"></div>${mail}</div>${socs}</div><p style="margin-top:28px;font-size:13px;opacity:.7">这个小站用 <a href="https://github.com/Debra2559/3d-room-website" target="_blank" rel="noopener">3d-room-website</a> 模板搭建，作者 Debra。3D 引擎是 three.js（MIT）。</p>`;
   },
   chat(m) { const d = m.data || {}, ph = (firstOf("about") || {}).data || {};
     return `<div class="chat"><div class="chead"><div class="av">${ph.photo ? `<img src="${esc(ph.photo)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(String(SITE.name || "我").charAt(0))}'))">` : esc(String(SITE.name || "我").charAt(0))}</div><div><b>${esc(m.title || (SITE.name || "") + " 的 AI 分身")}</b><small id="cst">演示模式 · 按网站资料回答</small></div></div><div class="clog" id="clog"></div><div class="sugg" id="sugg"></div><form class="cin" id="cin"><input id="cq" placeholder="问我点什么吧…" maxlength="300" autocomplete="off"><button type="submit">发送</button></form><div class="cnote">AI 分身的回答可能有出入，重要的事请直接联系本人。</div></div>`;

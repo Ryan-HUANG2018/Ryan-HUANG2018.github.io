@@ -29,7 +29,14 @@ window.I18N = (() => {
     // 工作日 / 联系
     "论文、模拟动画和学术报告都在另一个网站。": "My papers, simulation videos and talks live on another site.", "学术主页": "Academic homepage", "自己做的模拟动画": "Simulation videos I made", "打开 ↗": "Open ↗",
     "给我写信": "Write to me", "你好！\n谢谢来院子里坐坐。\n想聊做饭、旅行或者别的，都可以找我。": "Hi!\nThanks for stopping by the yard.\nHappy to chat about cooking, travel or anything else.", "工作相关": "Work",
-    "这个院子用": "This yard is built with the", "模板搭建，作者 Debra。3D 引擎是 three.js（MIT）。": "template by Debra. 3D engine: three.js (MIT).",
+    "这个小站用": "This site is built with the", "模板搭建，作者 Debra。3D 引擎是 three.js（MIT）。": "template by Debra. 3D engine: three.js (MIT).",
+    // 书房（study.js 会把上面这些句子里的"院子"换成"书房"）
+    "hi，我是 Ryan，欢迎来我的暖光书房 ↘": "hi, I'm Ryan. Come on in ↘",
+    "工作日算血流，周末做饭、举铁、折腾房子。点一点书房里的东西，看看工作以外的我。": "On weekdays I simulate blood flow. On weekends I cook, lift weights and fix up the house. Click things in the study to see the rest of me.",
+    "↖ 点点书房里的东西": "↖ Click the things in the study", "暖光书房": "A candlelit study",
+    "住在布里斯班。工作日做流体计算，这个书房放工作以外的事。": "I live in Brisbane. On weekdays I do computational fluid dynamics; this study is for everything else.",
+    "你好！\n谢谢来书房里坐坐。\n想聊做饭、旅行或者别的，都可以找我。": "Hi!\nThanks for stopping by the study.\nHappy to chat about cooking, travel or anything else.",
+    "去小院": "Yard", "去书房": "Study", "切换到周末小院": "Go to the weekend yard", "切换到暖光书房": "Go to the study", "正在点蜡烛…": "Lighting the candles…",
     // 加载
     "正在布置房间…": "Setting up the yard…", "正在布置小院…": "Setting up the yard…", "正在请 3D 引擎…": "Loading the 3D engine…", "快好了…": "Almost there…"
   };
