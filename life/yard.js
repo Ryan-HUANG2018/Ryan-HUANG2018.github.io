@@ -155,7 +155,7 @@ window.YARD = (() => {
     if (suit) { const btn = std({ color: "#2A1D18", roughness: .35 }); [[1.06, .239], [.97, .251], [.88, .258]].forEach(([y, z]) => tz.parent.add(at(ell(.017, btn, 1, 1, .5, 16), 0, y, z))); [-1, 1].forEach(s => body.add(at(rb(.1, .085, .02, teeS, .009, 2), s * .066, 1.425, .125, -.75, s * .35, s * .5))); }
     const arms = [-1, 1].map(s => { const a = grp(at(ell(.105, teeS, 1, 1, 1), 0, 0, 0), at(lathe([[.112, -.24], [.118, -.24], [.105, 0], [.09, .04]], teeS, 28), 0, 0, 0), long ? at(lathe([[.082, -.42], [.09, -.4], [.108, -.2], [.112, 0]], teeS, 28), 0, 0, 0) : at(cyl(.07, .058, .26, skin, 20), 0, -.3, 0), at(ell(.098, skin, 1, 1.02, .95), 0, -.47, 0), ...(suit ? [at(tor(.082, .014, teeS, undefined, 28), 0, -.405, 0, Math.PI / 2, 0, 0)] : []), at(ell(.034, skin, 1, 1.5, 1, 12), -s * .06, -.45, .06)); at(a, s * .255, 1.31, 0); a.rotation.z = s * .24; body.add(a); return a; });
     // 头：两侧竖直、下巴收拢的宽脸，下巴平而宽（比例按参考图量的：脸宽约为发际线到下巴的 1.45 倍）。横截面是超椭圆，半宽 W(y)、半深 D(y)
-    const head = grp(); at(head, 0, 2.07, 0); head.rotation.x = -.27; body.add(head); const N = 2.5, JAW = -.1, CHIN = -.5, TOP = .62;
+    const head = grp(); at(head, 0, 2.01, 0); head.rotation.x = -.27; body.add(head); const N = 2.5, JAW = -.1, CHIN = -.5, TOP = .62;
     const prof = (y, w) => y >= .2 ? w * .97 * Math.sqrt(Math.max(0, 1 - Math.pow((y - .2) / (TOP - .2), 2))) : y >= JAW ? w * (1 - .03 * Math.pow((y - JAW) / (.2 - JAW), 2)) : w * Math.pow(Math.max(0, 1 - Math.pow((JAW - y) / (JAW - CHIN), 3)), 1 / 2.5);
     const W = y => prof(y, .575), D = y => prof(y, .5), se = (v, n) => Math.sign(v) * Math.pow(Math.abs(v), 2 / n);
     const front = (x, y) => D(y) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x) / W(y), N)), 1 / N);
