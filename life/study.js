@@ -123,7 +123,7 @@ window.STUDY = (() => {
   function use() { document.body.classList.add("study", "night"); const init = Y.init, av = Y.avatar;
     const say = o => typeof o === "string" ? o.replace(/周末小院|院子里|院子/g, m => m === "院子里" ? "书房里" : m === "周末小院" ? "暖光书房" : "书房") : Array.isArray(o) ? o.map(say) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, say(v)])) : o;
     window.SITE = say(window.SITE); window.SITE.room = LAYOUT; ["#hint", "#ltxt"].forEach(k => { const e = document.querySelector(k); e.textContent = k === "#ltxt" ? LAYOUT.loading : say(e.textContent); });
-    Y.init = (t, r, s) => { init(t, r, s); T = t; L = Y.lib; r.toneMappingExposure = 1.05; }; Y.room = room; Object.assign(Y.props, P); Y.avatar = () => av("sweater");
+    Y.init = (t, r, s) => { init(t, r, s); T = t; L = Y.lib; r.toneMappingExposure = 1.05; }; Y.room = room; Object.assign(Y.props, P); Y.avatar = () => av("suit");
     Y.sun = s => { s.color.set("#FFD3A6"); s.position.set(7, 15, 9); s.shadow.radius = 7; s.shadow.bias = -.0004; s.shadow.normalBias = .035; const n = phone() ? 2048 : 4096; s.shadow.mapSize.set(n, n); Object.assign(s.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11 }); };
     Y.light = (nk, hemi, sun, st) => { const d = 1 - nk; hemi.color.set("#FFD9B0"); hemi.groundColor.set("#5A2A18"); hemi.intensity = .16 + d * .2; sun.color.set(nk > .5 ? "#FFD9B8" : "#FFF1E2"); sun.intensity = .4 + d * .8; (st.warm || []).forEach(l => { l.intensity = l.userData.k * (.35 + nk * .75) * (st.flick || 1); }); L.mats.forEach(m => { m.envMapIntensity = m.userData.env * (.2 + d * .28); if (m.userData.glow) m.emissiveIntensity = m.userData.glow * (.62 + d * .25); }); }; }
   if (on) use(); button();
