@@ -2025,7 +2025,7 @@ async function boot3D() {
     for (let pass = 0; pass < 3; pass++) for (let i = 0; i < tagPos.length; i++) for (let j = i + 1; j < tagPos.length; j++) { const a = tagPos[i], b = tagPos[j]; const gap = W < 760 ? 58 : 76; if (Math.abs(a.y - b.y) < 36 && Math.abs(a.x - b.x) < gap) { const push = (gap - Math.abs(a.x - b.x)) / 2 + .5, s = a.x <= b.x ? -1 : 1; a.x += s * push; b.x -= s * push; } }
     tagPos.forEach(p => { p.it.tag.style.translate = `${p.x}px ${p.y}px`; p.it.tag.style.opacity = p.vis ? "" : "0"; p.it.tag.classList.toggle("on", hoverId === p.it.m.id || focusId === p.it.m.id); });
     // bubble above avatar head
-    if (bub.classList.contains("show")) { const v = new T.Vector3(av.position.x, 3.75, av.position.z).project(camera); bub.style.left = (v.x * .5 + .5) * W + "px"; bub.style.top = (-v.y * .5 + .5) * H + "px"; if (performance.now() > bubT || openId) bub.classList.remove("show"); }
+    if (bub.classList.contains("show")) { const v = new T.Vector3(av.position.x, 4.0, av.position.z).project(camera); bub.style.left = (v.x * .5 + .5) * W + "px"; bub.style.top = (-v.y * .5 + .5) * H + "px"; if (performance.now() > bubT || openId) bub.classList.remove("show"); }
   }
   LOADER.to(.95); loop();
   setTimeout(() => { LOADER.done(); setTimeout(() => say(((SITE.avatar && SITE.avatar.lines) || ["欢迎～"])[0]), 1200); }, 300);
