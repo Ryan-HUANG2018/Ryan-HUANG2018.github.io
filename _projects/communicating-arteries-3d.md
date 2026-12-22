@@ -26,7 +26,7 @@ When one of the main arteries of the neck is blocked, the communicating arteries
 
 The geometries come from the CT angiography surfaces of five patients in a public dataset, chosen to cover five variants of the circle. The surfaces were smoothed, and a small region around each communicating artery was cut out: four right posterior communicating arteries (RPCoA) and four anterior communicating arteries (ACoA). The flow rates are those of a 1D model of the same patient with the right internal carotid artery blocked, multiplied by 0.5, 1 and 1.5.
 
-The steady 3D flow was computed with my finite element solver on the GPUs of the NCI Gadi supercomputer. The set-up and the analysis programs were written with an AI coding assistant.
+The steady 3D flow was computed with my finite element solver on the GPUs of the NCI Gadi supercomputer.
 
 <div class="rh-figs is-single is-dark">
   <figure>
