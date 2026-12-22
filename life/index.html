@@ -2014,7 +2014,7 @@ async function boot3D() {
     dust.rotation.y = t * .01; state.anim.forEach(f => f(t));
     // avatar idle
     const u = av.userData; u.body.position.y = Math.sin(t * 2.2) * .03; u.arms.forEach((a, i) => a.rotation.x = Math.sin(t * 2.2 + i * Math.PI) * .08);
-    { const hi = bub.classList.contains("show") && !openId, w = u.arms[0]; w.rotation.z += ((hi ? -2.45 + Math.sin(t * 9) * .22 : -.24) - w.rotation.z) * Math.min(1, dt * 7); } // 说话时挥手
+    { const hi = bub.classList.contains("show") && !openId, w = u.arms[0]; u.laugh(hi); w.rotation.z += ((hi ? -1.85 + Math.sin(t * 9) * .22 : -.24) - w.rotation.z) * Math.min(1, dt * 7); } // 说话时挥手
     let face = HOME.th; if (focusId && items[focusId]) { const c = items[focusId].view.t; face = Math.atan2(c.x - AVP[0], c.z - AVP[2]); } else face = Math.atan2(camera.position.x - AVP[0], camera.position.z - AVP[2]);
     let dA = face - av.rotation.y; dA = Math.atan2(Math.sin(dA), Math.cos(dA)); av.rotation.y += dA * Math.min(1, dt * 4);
     if (t > blinkAt) { u.eyes.forEach(e => e.scale.y = .15); if (t > blinkAt + .12) { u.eyes.forEach(e => e.scale.y = 1.25); blinkAt = t + 2 + Math.random() * 3; } }
