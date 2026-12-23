@@ -1,0 +1,23 @@
+# "Outreach & teaching demos" on the homepage (_includes/home/outreach.liquid). Section requested by the owner 2026-12-23.
+# Images are screenshots of the demo itself. Do not list an event or an audience here until it has taken place.
+# Fields: title, url, code (optional repository link), kicker, blurb, img, alt, scenes (three tiles: src, alt, title, note).
+- title: Swirlbox
+  url: https://ryan-huang2018.github.io/swirlbox/
+  code: https://github.com/Ryan-HUANG2018/swirlbox
+  kicker: RUNS IN YOUR BROWSER · ENGLISH / 中文
+  blurb: Draw an obstacle and watch the vortices form, pull a flapping flag or feed a swimming fish. Your own device solves the two-dimensional flow live, and an accuracy page compares the solver with published benchmarks, including the ones it misses.
+  img: assets/img/outreach/swirlbox/flags.jpg
+  alt: Two flags flapping side by side in a stream, with orange and teal vortices behind them
+  scenes:
+    - src: assets/img/outreach/swirlbox/fish.jpg
+      alt: An eel-like fish swimming to the left and leaving a trail of vortices
+      title: A fish that swims by itself
+      note: click to feed it
+    - src: assets/img/outreach/swirlbox/cells.jpg
+      alt: Red blood cells squeezing through a narrow throat
+      title: Blood cells in a narrow throat
+      note: illustration only
+    - src: assets/img/outreach/swirlbox/heat.jpg
+      alt: Plumes of warm and cold fluid between a hot floor and a cold ceiling
+      title: Rising heat
+      note: paint hot or cold
