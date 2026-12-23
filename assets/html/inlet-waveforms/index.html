@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inlet waveform viewer</title>
+    <script src="../sim-viewers/viewer.js"></script>
+    <link rel="stylesheet" href="../sim-viewers/viewer.css" />
+    <style>
+      .top {
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+      @media (max-width: 680px) {
+        .top,
+        .pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #sketch svg {
+          max-width: 260px;
+          margin: 0 auto;
+        }
+      }
+      #sketch svg {
+        display: block;
+        width: 100%;
+      }
+      #sketch .wall {
+        fill: var(--vessel);
+        fill-opacity: 0.2;
+        stroke: var(--vessel);
+        stroke-width: 1.2;
+      }
+      #sketch .on {
+        stroke: var(--accent);
+        stroke-width: 4;
+        stroke-linecap: round;
+      }
+      #sketch text {
+        fill: var(--fg2);
+        font-size: 11px;
+        font-family: var(--sans);
+      }
+      #peaks {
+        width: calc(100% - 20px);
+        margin: 0 10px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <div class="ctl">
+        <span class="lab" id="l-b">Branch</span>
+        <div class="seg" role="group" aria-labelledby="l-b" id="g-branch">
+          <button data-v="planar" aria-pressed="true">Planar</button>
+          <button data-v="nonplanar" aria-pressed="false">Non-planar</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="l-w">Line along the wall</span>
+        <div class="seg" role="group" aria-labelledby="l-w" id="g-wall">
+          <button data-v="outer" aria-pressed="true">Outer</button>
+          <button data-v="inner" aria-pressed="false">Inner</button>
+          <button data-v="bendA" aria-pressed="false">Side 1–1′</button>
+          <button data-v="bendB" aria-pressed="false">Side 3–3′</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="l-q">Quantity</span>
+        <div class="seg" role="group" aria-labelledby="l-q" id="g-q">
+          <button data-v="osi" aria-pressed="true">OSI</button>
+          <button data-v="wss" aria-pressed="false">Mean WSS</button>
+        </div>
+      </div>
+    </div>
+    <div class="top">
+      <div class="panel" id="sketch">
+        <table class="values" id="peaks">
+          <thead>
+            <tr>
+              <th scope="col">Inflow</th>
+              <th scope="col">Peak</th>
+              <th scope="col">at <i>S</i></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <p class="chart-title" id="t-line"></p>
+        <div id="c-line"></div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="panel">
+        <p class="chart-title">Inlet velocity <small>(cm/s, cross-section mean)</small></p>
+        <div id="c-in"></div>
+      </div>
+      <div class="panel">
+        <p class="chart-title" id="t-pt"></p>
+        <div id="c-pt"></div>
+      </div>
+    </div>
+    <p class="note" id="note"></p>
+    <script>
+      (async function () {
+        "use strict";
+        const V = window.Viewer;
+        const $ = (id) => document.getElementById(id);
+        const D = await V.load("data.json", $("sketch"));
+        const state = { b: "planar", w: "outer", q: "osi" };
+        const LINE = {
+          planar: { bendA: "1", outer: "2", bendB: "3", inner: "4" },
+          nonplanar: { bendA: "5", outer: "6", bendB: "7", inner: "8" },
+        };
+        const STYLE = {
+          A: { name: "Waveform A", color: "--s1" },
+          B: { name: "Waveform B", color: "--s2", dash: "7 4" },
+          C: { name: "Waveform C", color: "--s3", dash: "2 3", key: "dotted" },
+          S: { name: "Steady", color: "--fg2", dash: "10 4 2 4" },
+        };
+        const series = (o) => Object.keys(o).map((k) => Object.assign({ pts: o[k] }, STYLE[k]));
+
+        /* Sketch: view normal to the plane of the bifurcation, diameter = U units, half angle 45° */
+        const U = 22,
+          JX = 72,
+          JY = 118,
+          LEN = 6,
+          c = Math.SQRT1_2;
+        const svg = V.el(
+          "svg",
+          { viewBox: "0 0 250 236", role: "img", "aria-label": "Sketch of the bifurcation with the selected line highlighted" },
+          null
+        );
+        $("sketch").prepend(svg);
+        const pt = (sign, s, n) => [JX + c * U * (s + n), JY + sign * c * U * (s - n)]; /* n: towards the inner wall */
+        const path = (a) => "M" + a.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L");
+        V.el(
+          "path",
+          {
+            class: "wall",
+            d: path([
+              [8, JY - U / 2],
+              pt(-1, 0.207, -0.5),
+              pt(-1, LEN, -0.5),
+              pt(-1, LEN, 0.5),
+              pt(-1, 0.5, 0.5),
+              pt(1, LEN, 0.5),
+              pt(1, LEN, -0.5),
+              pt(1, 0.207, -0.5),
+              [8, JY + U / 2],
+            ]),
+          },
+          svg
+        );
+        V.el("path", { d: `M14 ${JY}h34m-7 -5l7 5l-7 5`, style: "stroke: var(--fg2); fill: none", "stroke-width": 1.5 }, svg);
+        const text = (x, y, t) => (V.el("text", { x, y }, svg).textContent = t);
+        text(180, 24, "Non-planar");
+        text(186, 226, "Planar");
+        const mark = V.el("path", { class: "on", fill: "none" }, svg);
+        const dot = V.el("circle", { r: 5.5, style: "fill: var(--accent); stroke: var(--tip)", "stroke-width": 2, visibility: "hidden" }, svg);
+        const wallGeo = () => ({ sign: state.b === "planar" ? 1 : -1, n: { outer: -0.5, inner: 0.5 }[state.w] || 0 });
+
+        const line = V.chart($("c-line")),
+          inlet = V.chart($("c-in")),
+          point = V.chart($("c-pt"));
+
+        function draw() {
+          const id = LINE[state.b][state.w];
+          const tag = `${id}–${id}′`;
+          const all = D.L[id][state.q];
+          const g = wallGeo();
+          const smax = state.b === "planar" ? 8 : 8.64;
+          const s0 = { outer: 0.207, inner: 0.5 }[state.w] || 0;
+          mark.setAttribute("d", path([pt(g.sign, s0, g.n), pt(g.sign, LEN, g.n)]));
+          const osi = state.q === "osi";
+          const peak = Math.max(...Object.values(all).flatMap((a) => a.map((p) => p[1])));
+          const top = osi ? (peak > 0.05 ? 0.5 : 0.05) : peak > 3 ? 8 : 2.5;
+          $("t-line").innerHTML =
+            (osi ? "Oscillatory shear index" : "Time-averaged wall shear stress <small>(relative to the inlet)</small>") +
+            ` <small style="white-space: nowrap">along line ${tag}</small>`;
+          line.set({
+            series: series(all),
+            x: [0, 8],
+            y: [0, top],
+            xLabel: "S, distance along the branch (diameters)",
+            xName: "S",
+            digits: osi ? 3 : 2,
+            height: 285,
+            label: `${osi ? "Oscillatory shear index" : "Time-averaged wall shear stress"} along line ${tag}`,
+            onCursor: (x) => {
+              dot.setAttribute("visibility", x === null || x < s0 ? "hidden" : "visible");
+              if (x === null) return;
+              const p = pt(g.sign, s0 + ((Math.max(x, s0) - s0) / (smax - s0)) * (LEN - s0), g.n);
+              dot.setAttribute("cx", p[0]);
+              dot.setAttribute("cy", p[1]);
+            },
+          });
+          const body = $("peaks").tBodies[0];
+          body.textContent = "";
+          for (const k in all) {
+            const m = all[k].reduce((a, p) => (p[1] > a[1] ? p : a));
+            const r = body.insertRow();
+            const key = document.createElement("span");
+            key.className = "key";
+            key.style.borderTopColor = `var(${STYLE[k].color})`;
+            if (STYLE[k].dash) key.style.borderTopStyle = STYLE[k].key || "dashed";
+            r.insertCell().append(key, STYLE[k].name);
+            r.insertCell().textContent = osi && peak < 0.001 ? "<0.001" : m[1].toFixed(osi ? 3 : 2);
+            r.insertCell().textContent = osi && peak < 0.001 ? "–" : m[0].toFixed(2);
+          }
+          const inner = state.w === "inner";
+          const P = D.T[`${state.b}-${inner ? "inner" : "outer"}`];
+          $("t-pt").innerHTML = `Wall shear stress at one point <small>(${
+            inner ? "inner wall, point of maximum" : "outer wall, point of minimum"
+          } WSS, relative to the inlet)</small>`;
+          const link = (other) => (x) => other.cursor(x);
+          inlet.set({
+            series: series(D.U),
+            x: [0, 1],
+            y: [0, 50],
+            xLabel: "Time (heartbeats)",
+            xName: "t/T",
+            digits: 1,
+            yUnit: " cm/s",
+            label: "Inlet velocity over one heartbeat",
+            onCursor: link(point),
+          });
+          point.set({
+            series: series(P),
+            x: [0, 1],
+            y: [0, inner ? 16 : 0.7],
+            xLabel: "Time (heartbeats)",
+            xName: "t/T",
+            digits: inner ? 1 : 2,
+            label: "Wall shear stress over one heartbeat",
+            onCursor: link(inlet),
+          });
+          const zoom = osi && top < 0.1 ? " <b>The OSI scale is enlarged ten times for this line.</b>" : "";
+          $("note").innerHTML =
+            `Move over a chart to read values; the marker in the sketch shows the position on the wall.${zoom} OSI runs from 0 (the wall shear never changes direction) to 0.5 (it swings back and forth equally). ` +
+            `The two lower charts share one time cursor. ` +
+            (inner || state.w === "outer" ? "" : "The point in the lower right chart is on the outer wall, not on this side line. ") +
+            `Sketch, not to scale: the non-planar branch also bends out of the plane shown.`;
+        }
+        const sides = document.querySelectorAll("#g-wall button");
+        V.group("g-branch", (v) => {
+          state.b = v;
+          sides[2].textContent = v === "planar" ? "Side 1–1′" : "Side 5–5′";
+          sides[3].textContent = v === "planar" ? "Side 3–3′" : "Side 7–7′";
+          draw();
+        });
+        V.group("g-wall", (v) => {
+          state.w = v;
+          draw();
+        });
+        V.group("g-q", (v) => {
+          state.q = v;
+          draw();
+        });
+        draw();
+        V.fitFrame();
+      })();
+    </script>
+  </body>
+</html>
