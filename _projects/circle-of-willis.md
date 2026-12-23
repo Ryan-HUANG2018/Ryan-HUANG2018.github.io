@@ -3,6 +3,7 @@ layout: simulation
 title: Blood flow in the circle of Willis with a blocked carotid artery
 description: A 1D–0D model of the arteries that supply the brain, showing how flow is rerouted when the right internal carotid artery is blocked, checked against published results.
 importance: -0.02 # SIM-09 (Ryan, 2026-12-22)
+badge: INTERACTIVE # card badge; the project page has the interactive map
 category: Cardiovascular
 tags: ["1D–0D", "Haemodynamics", "Verification"]
 stack: ["svOneDSolver", "Windkessel outlets", "Python"]
@@ -27,6 +28,16 @@ The circle of Willis is a ring of arteries at the base of the brain. When the ri
 The network is that of Alastruey et al. (2007): 33 elastic arterial segments, from the ascending aorta to the anterior, middle and posterior cerebral arteries, with a resistance–compliance–resistance (RCR) model at each of the 11 outlets. Geometry, wall stiffness and outlet parameters are taken from the paper unchanged; nothing was tuned to match its results. The flow is pulsatile, with a prescribed ejection from the heart once per second.
 
 I solved it with svOneDSolver, the open-source one-dimensional solver of SimVascular, and checked it with a separate finite-volume code written directly from the equations in the paper.
+
+## Interactive map
+
+Switch between the normal case and the blocked right internal carotid artery (ICA), and click an artery to see its flow over one heartbeat.
+
+<div class="rh-figs is-single">
+  <iframe src="{{ '/assets/html/circle-of-willis/index.html' | relative_url }}" title="Interactive map of the flow in the circle of Willis, normal and with the right internal carotid artery blocked" loading="lazy" style="width: 100%; height: 620px; border: 0; background: transparent;"></iframe>
+</div>
+
+The mean flows are those of the svOneDSolver model below. The mean flows of the two codes agree within 0.002 ml/s; at single instants they differ by up to 0.3 ml/s in the left ICA and 0.15 ml/s in the communicating arteries, so the waveforms are less certain than the means.
 
 ## Results
 

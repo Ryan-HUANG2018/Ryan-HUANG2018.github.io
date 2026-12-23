@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Communicating artery viewer</title>
+    <script src="../sim-viewers/viewer.js"></script>
+    <!-- Plotly (gl3d bundle, v2.35.2) shared with the retinal network viewer -->
+    <script src="../retinal-network/plotly-gl3d.min.js"></script>
+    <link rel="stylesheet" href="../sim-viewers/viewer.css" />
+    <style>
+      #plot {
+        height: 500px;
+        overflow: hidden;
+      }
+      @media (max-width: 680px) {
+        #plot {
+          height: 400px;
+        }
+      }
+      #ends {
+        margin-top: 10px;
+        max-width: 560px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <div class="ctl">
+        <label class="lab" for="region">Artery</label>
+        <select id="region">
+          <optgroup label="Posterior communicating (PCoA)">
+            <option value="005-rpcoa">Patient 005, right PCoA</option>
+            <option value="007-rpcoa" selected>Patient 007, right PCoA</option>
+            <option value="028-rpcoa">Patient 028, right PCoA</option>
+            <option value="039-rpcoa">Patient 039, right PCoA</option>
+          </optgroup>
+          <optgroup label="Anterior communicating (ACoA)">
+            <option value="005-acoa">Patient 005, ACoA</option>
+            <option value="009-acoa">Patient 009, ACoA</option>
+            <option value="028-acoa">Patient 028, ACoA</option>
+            <option value="039-acoa">Patient 039, ACoA</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="l-k">Flow rate</span>
+        <div class="seg" role="group" aria-labelledby="l-k" id="g-k">
+          <button data-v="0" aria-pressed="false">0.5×</button>
+          <button data-v="1" aria-pressed="true">1×</button>
+          <button data-v="2" aria-pressed="false">1.5×</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="l-f">Show</span>
+        <div class="seg" role="group" aria-labelledby="l-f" id="g-f">
+          <button data-v="speed" aria-pressed="true">Streamlines</button>
+          <button data-v="p" aria-pressed="false">Wall pressure</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="plot" role="img" aria-label="Interactive 3D view of the flow in one communicating artery"></div>
+    <table class="values" id="ends">
+      <thead>
+        <tr>
+          <th scope="col">Cut end</th>
+          <th scope="col">Flow (ml/s)</th>
+          <th scope="col">Mean pressure (mmHg)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note" id="note"></p>
+    <script>
+      (function () {
+        "use strict";
+        const V = window.Viewer;
+        const $ = (id) => document.getElementById(id);
+        const state = { r: "007-rpcoa", k: 1, f: "speed" };
+        const cache = {};
+        let shown = null;
+
+        /* Flat [x,y,z,x,y,z,...] in 0.01 mm to three arrays in mm, reduced to the centre of the region */
+        function unpack(a, o, out) {
+          for (let i = 0; i < a.length; i += 3) for (let j = 0; j < 3; j++) out[j].push(a[i + j] / 100 - o[j]);
+        }
+        function prepare(d) {
+          const o = [0, 1, 2].map((j) => {
+            let lo = Infinity,
+              hi = -Infinity;
+            for (let i = j; i < d.x.length; i += 3) {
+              lo = Math.min(lo, d.x[i]);
+              hi = Math.max(hi, d.x[i]);
+            }
+            return (lo + hi) / 200;
+          });
+          d.wall = [[], [], []];
+          unpack(d.x, o, d.wall);
+          d.tri = [[], [], []];
+          d.f.forEach((v, i) => d.tri[i % 3].push(v));
+          d.labels = d.ends.map((e) => ({ t: e.label, x: e.x.map((v, j) => v - o[j]) }));
+          /* the centre of the communicating artery can lie outside a curved vessel: point the label at the nearest wall node */
+          const m = d.comm.map((v, j) => v - o[j]);
+          let best = 0,
+            far = Infinity;
+          for (let i = 0; i < d.wall[0].length; i++) {
+            const r = (d.wall[0][i] - m[0]) ** 2 + (d.wall[1][i] - m[1]) ** 2 + (d.wall[2][i] - m[2]) ** 2;
+            if (r < far) {
+              far = r;
+              best = i;
+            }
+          }
+          d.labels.push({ t: d.region.endsWith("rpcoa") ? "PCoA" : "ACoA", x: d.wall.map((a) => a[best]), main: true });
+          for (const c of d.cases) {
+            c.L = [[], [], []];
+            c.v = [];
+            for (const l of c.lines) {
+              unpack(l.x, o, c.L);
+              c.L.forEach((a) => a.push(null));
+              for (const v of l.v) c.v.push(v / 1000);
+              c.v.push(null);
+            }
+          }
+          d.vmax = Math.max(...d.cases.map((c) => c.umax));
+          return d;
+        }
+
+        function traces(d) {
+          const c = d.cases[state.k];
+          const fg = V.css("--fg");
+          const bar = (t) => ({
+            title: { text: t, side: "right", font: { color: fg, size: 12 } },
+            thickness: 12,
+            len: 0.7,
+            tickfont: { color: fg, size: 11 },
+            outlinewidth: 0,
+            x: 1,
+          });
+          const speed = state.f === "speed";
+          const wall = {
+            type: "mesh3d",
+            x: d.wall[0],
+            y: d.wall[1],
+            z: d.wall[2],
+            i: d.tri[0],
+            j: d.tri[1],
+            k: d.tri[2],
+            flatshading: false,
+          };
+          if (speed)
+            Object.assign(wall, {
+              color: V.css("--vessel"),
+              opacity: 0.16,
+              hoverinfo: "skip",
+              lighting: { ambient: 0.8, diffuse: 0.4, specular: 0.1 },
+            });
+          else {
+            const p = c.p.map((v) => v / 100);
+            Object.assign(wall, {
+              intensity: p,
+              colorscale: "Viridis",
+              cmin: Math.min(...p),
+              cmax: Math.max(...p),
+              colorbar: bar("Pressure (mmHg)"),
+              hovertemplate: "%{intensity:.2f} mmHg<extra></extra>",
+              lighting: { ambient: 0.65, diffuse: 0.6, specular: 0.15 },
+            });
+          }
+          const out = [wall];
+          if (speed)
+            out.push({
+              type: "scatter3d",
+              mode: "lines",
+              x: c.L[0],
+              y: c.L[1],
+              z: c.L[2],
+              connectgaps: false,
+              customdata: c.v,
+              hovertemplate: "%{customdata:.2f} m/s<extra></extra>",
+              line: { width: 4, color: c.v, colorscale: "Viridis", cmin: 0, cmax: d.vmax, showscale: true, colorbar: bar("Speed (m/s)") },
+              showlegend: false,
+            });
+          return out;
+        }
+
+        function layout(d, camera) {
+          const ax = { visible: false };
+          const fg = V.css("--fg");
+          /* step back on narrow screens so that the whole region fits */
+          const far = 1.55 * Math.max(1, 410 / Math.max($("plot").clientWidth - 90, 200));
+          return {
+            paper_bgcolor: "rgba(0,0,0,0)",
+            margin: { l: 0, r: 0, t: 0, b: 0 },
+            font: { family: V.css("--sans") },
+            uirevision: d.region,
+            scene: {
+              xaxis: ax,
+              yaxis: ax,
+              zaxis: ax,
+              aspectmode: "data",
+              dragmode: "orbit",
+              camera: camera || { eye: { x: far * d.view[0], y: far * d.view[1], z: far * d.view[2] }, up: { x: d.up[0], y: d.up[1], z: d.up[2] } },
+              annotations: d.labels.map((l) => ({
+                x: l.x[0],
+                y: l.x[1],
+                z: l.x[2],
+                text: l.main ? `<b>${l.t}</b>` : l.t,
+                font: { color: l.main ? V.css("--accent") : fg, size: 13 },
+                showarrow: true,
+                arrowcolor: V.css("--fg2"),
+                arrowwidth: 1,
+                arrowhead: 0,
+                ax: l.main ? 34 : 22,
+                ay: l.main ? -34 : -20,
+              })),
+            },
+          };
+        }
+
+        function details(d) {
+          const c = d.cases[state.k];
+          const body = $("ends").tBodies[0];
+          body.textContent = "";
+          const row = (a) => {
+            const r = body.insertRow();
+            a.forEach((t) => (r.insertCell().textContent = t));
+          };
+          const inlet = d.ends.find((e) => e.name === "inlet");
+          row([`${inlet.label} (inflow)`, c.Q.toFixed(2), "0 (reference)"]);
+          for (const e of d.ends) if (e !== inlet) row([e.label, c.Qout[e.name].toFixed(2), c.pcap[e.name].toFixed(1).replace("-", "−")]);
+          const unsteady = state.r === "028-acoa" && state.k === 2 ? " <b>This case did not become steady; one instant is shown.</b>" : "";
+          $("note").innerHTML =
+            `Inflow Reynolds number ${c.Re}, highest speed ${c.umax.toFixed(
+              2
+            )} m/s.${unsteady} Pressures are relative to the mean at the inflow end. ` +
+            (state.f === "speed"
+              ? "The colour scale is the same for the three flow rates of an artery. "
+              : "The colour scale is set for each case. ") +
+            "A closed end without streamlines carries no flow. 1× is the flow rate of the 1D model. Drag to rotate, scroll to zoom, hover for values.";
+        }
+
+        async function draw() {
+          const want = state.r;
+          if (!cache[want]) {
+            const raw = await V.load(want + ".json", $("plot"));
+            if (state.r !== want) return;
+            cache[want] = prepare(raw);
+          }
+          const d = cache[want];
+          const plot = $("plot");
+          const keep = shown === want && plot._fullLayout ? plot._fullLayout.scene.camera : null;
+          shown = want;
+          /* newPlot, not react: react keeps the pressure colours of the wall after switching back to streamlines */
+          Plotly.newPlot(plot, traces(d), layout(d, keep), {
+            responsive: true,
+            displaylogo: false,
+            modeBarButtonsToRemove: ["toImage"],
+            displayModeBar: "hover",
+          });
+          details(d);
+        }
+
+        $("region").addEventListener("change", (e) => {
+          state.r = e.target.value;
+          draw();
+        });
+        V.group("g-k", (v) => {
+          state.k = +v;
+          draw();
+        });
+        V.group("g-f", (v) => {
+          state.f = v;
+          draw();
+        });
+        V.onTheme(draw);
+        draw().then(V.fitFrame);
+      })();
+    </script>
+  </body>
+</html>

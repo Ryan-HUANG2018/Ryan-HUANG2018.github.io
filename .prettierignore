@@ -14,5 +14,9 @@ _scripts/*
 docs/redesign/
 # Generated data for the retinal network viewer (minified on purpose)
 assets/html/retinal-network/network.json
+# Data of the other simulation viewers (minified on purpose)
+assets/html/circle-of-willis/flows.json
+assets/html/inlet-waveforms/data.json
+assets/html/communicating-arteries/*.json
 # Weekend yard page: third-party template, generated output
 life/

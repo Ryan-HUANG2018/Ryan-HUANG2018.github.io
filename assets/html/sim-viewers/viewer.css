@@ -1,0 +1,197 @@
+/* Shared look of the interactive simulation viewers (dark default, light "warm paper") */
+:root {
+  --surface: rgba(255, 255, 255, 0.04);
+  --fg: #e8f1f5;
+  --fg2: #8a9ba8;
+  --rule: rgba(255, 255, 255, 0.12);
+  --accent: #3fe0d0;
+  --on-accent: #06080c;
+  --tip: #131c26;
+  --s1: #3987e5;
+  --s2: #d95926;
+  --s3: #199e70;
+  --blue: #3987e5;
+  --red: #e66767;
+  --vessel: #9fb3c0;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --surface: rgba(255, 255, 255, 0.56);
+  --fg: #17191c;
+  --fg2: #62666d;
+  --rule: rgba(0, 0, 0, 0.14);
+  --accent: #0e8a7e;
+  --on-accent: #ffffff;
+  --tip: #ffffff;
+  --s1: #1f6fd0;
+  --s2: #c4501c;
+  --s3: #0b7a55;
+  --blue: #1f6fd0;
+  --red: #c8443a;
+  --vessel: #7d7468;
+  color-scheme: light;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: end;
+  padding: 4px 2px 10px;
+}
+.ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lab {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seg button,
+select {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+select option {
+  background: var(--tip);
+  color: var(--fg);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+button:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.panel {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+.note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--fg2);
+  margin: 8px 2px 0;
+}
+.note b {
+  color: var(--fg);
+  font-weight: 500;
+}
+.chart-title {
+  margin: 0;
+  padding: 10px 14px 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.chart-title small {
+  color: var(--fg2);
+  font-size: 12px;
+  font-weight: 400;
+}
+.chart {
+  position: relative;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.chart text {
+  fill: var(--fg2);
+  font-size: 11px;
+  font-family: var(--sans);
+}
+.chart .grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.chart .line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.chart .cursor {
+  stroke: var(--fg2);
+  stroke-width: 1;
+}
+.tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--tip);
+  color: var(--fg);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.key {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  margin-right: 6px;
+  border-top: 2px solid;
+  vertical-align: middle;
+}
+table.values {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+table.values th {
+  color: var(--fg2);
+  font-weight: 400;
+  text-align: right;
+}
+table.values td {
+  text-align: right;
+}
+table.values th:first-child,
+table.values td:first-child {
+  text-align: left;
+}
+table.values th,
+table.values td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--rule);
+}

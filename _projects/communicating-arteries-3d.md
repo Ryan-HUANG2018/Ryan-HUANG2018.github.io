@@ -3,6 +3,7 @@ layout: simulation
 title: 3D flow in the communicating arteries of the brain
 description: Steady 3D simulations of eight communicating arteries from five patients, used to correct the pressure loss in a 1D model of the circle of Willis.
 importance: -0.01
+badge: INTERACTIVE # card badge; the project page has the 3D viewer
 category: Cardiovascular
 tags: ["3D", "Haemodynamics", "Image-based"]
 stack: ["FEM", "GPU", "svOneDSolver", "C++", "Python"]
@@ -33,6 +34,14 @@ The steady 3D flow was computed with my finite element solver on the GPUs of the
     <img src="{{ '/assets/img/communicating-arteries-3d/overview_dark.png' | relative_url }}" alt="Two circles of Willis seen from above with the region cut out for the 3D simulation in red, and the computed streamlines inside each region coloured by speed" loading="lazy">
     <figcaption>(a, c) The circle of Willis of patients 007 and 009, seen from above, with the region cut out for the 3D simulation in red; the cross marks the blocked right internal carotid artery, and the darker piece is the rest of that artery. (b, d) Computed streamlines in those regions, coloured by speed, at the flow rate of the 1D model; panel (d) is seen from a different angle than (c). R, L: right and left. ACA, MCA, PCA: anterior, middle and posterior cerebral arteries; ICA: internal carotid artery; BA: basilar artery; PCoA, ACoA: posterior and anterior communicating arteries; A1, A2, P1, P2: first and second segments of the ACA and PCA.</figcaption>
   </figure>
+</div>
+
+## Interactive 3D view
+
+All eight arteries at the three flow rates: streamlines coloured by speed, or the pressure on the wall.
+
+<div class="rh-figs is-single">
+  <iframe src="{{ '/assets/html/communicating-arteries/index.html' | relative_url }}" title="Interactive 3D view of the flow in eight communicating arteries" loading="lazy" style="width: 100%; height: 760px; border: 0; background: transparent;"></iframe>
 </div>
 
 ## Results
@@ -67,4 +76,4 @@ Research results that illustrate the method, not for clinical use or diagnosis.
 
 ## Data and licence
 
-The vessel surfaces and centrelines are from Musio et al., _Circle of Willis Centerline Graphs: A Dataset and Baseline Algorithm_ (2025), [arXiv:2510.13720](https://arxiv.org/abs/2510.13720), [doi:10.5281/zenodo.17358162](https://doi.org/10.5281/zenodo.17358162), released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). They are derived from the TopCoW dataset: Yang et al., _The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography_, [arXiv:2312.17670](https://arxiv.org/abs/2312.17670). Changes made here: smoothing, remeshing, cutting out regions and extending their ends. The first figure and the preview image of this page are shared under the same licence.
+The vessel surfaces and centrelines are from Musio et al., _Circle of Willis Centerline Graphs: A Dataset and Baseline Algorithm_ (2025), [arXiv:2510.13720](https://arxiv.org/abs/2510.13720), [doi:10.5281/zenodo.17358162](https://doi.org/10.5281/zenodo.17358162), released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). They are derived from the TopCoW dataset: Yang et al., _The TopCoW Challenge: Topology-Aware Circle of Willis Segmentation for CT and MR Angiography_, [arXiv:2312.17670](https://arxiv.org/abs/2312.17670). Changes made here: smoothing, remeshing, cutting out regions and extending their ends. The interactive view, the first figure and the preview image of this page are shared under the same licence.

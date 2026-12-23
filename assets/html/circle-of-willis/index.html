@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Circle of Willis viewer</title>
+    <script src="../sim-viewers/viewer.js"></script>
+    <link rel="stylesheet" href="../sim-viewers/viewer.css" />
+    <style>
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+      @media (max-width: 680px) {
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      #map svg {
+        display: block;
+        width: 100%;
+        max-height: 600px;
+      }
+      #map text {
+        font-family: var(--sans);
+        font-size: 25px;
+        fill: var(--fg);
+        pointer-events: none;
+        font-variant-numeric: tabular-nums;
+      }
+      #map text.name {
+        fill: var(--fg2);
+        font-size: 23px;
+      }
+      #map .art {
+        cursor: pointer;
+        outline: none;
+      }
+      #map .vessel {
+        fill: none;
+        stroke-linecap: round;
+      }
+      #map .halo {
+        fill: none;
+        stroke: var(--accent);
+        stroke-linecap: round;
+        opacity: 0;
+      }
+      #map .art:hover .halo,
+      #map .art:focus-visible .halo {
+        opacity: 0.25;
+      }
+      #map .art[aria-pressed="true"] .halo {
+        opacity: 0.45;
+      }
+      #map .hit {
+        fill: none;
+        stroke: transparent;
+        stroke-width: 44;
+        stroke-linecap: round;
+      }
+      #map .dots {
+        fill: none;
+        stroke: #fff;
+        stroke-linecap: round;
+        pointer-events: none;
+      }
+      .side {
+        padding-bottom: 12px;
+      }
+      .side h2 {
+        margin: 0;
+        padding: 14px 14px 6px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .side table {
+        width: calc(100% - 28px);
+        margin: 0 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <div class="ctl">
+        <span class="lab" id="l-c">Case</span>
+        <div class="seg" role="group" aria-labelledby="l-c" id="g-case">
+          <button data-v="normal" aria-pressed="false">Normal</button>
+          <button data-v="blocked" aria-pressed="true">Right ICA blocked</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lab">Heartbeat</span>
+        <div class="seg"><button id="play" aria-pressed="true">Pause</button></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="panel" id="map"></div>
+      <div class="panel side">
+        <h2 id="name" aria-live="polite"></h2>
+        <table class="values">
+          <thead>
+            <tr>
+              <th scope="col">Mean flow (ml/s)</th>
+              <th scope="col">Normal</th>
+              <th scope="col">Blocked</th>
+              <th scope="col">Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="dir"></td>
+              <td id="q-n"></td>
+              <td id="q-b"></td>
+              <td id="q-d"></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="chart-title">Flow over one heartbeat <small>(ml/s)</small></p>
+        <div id="wave"></div>
+        <p class="note" style="margin: 4px 14px 0">
+          <span class="key" style="border-color: var(--blue)"></span>Normal &nbsp;
+          <span class="key" style="border-color: var(--red); border-top-style: dashed"></span>Right ICA blocked<br />
+          Positive values follow the direction of the mean flow with the right ICA blocked.
+        </p>
+      </div>
+    </div>
+    <p class="note">
+      Click an artery to see its flow. Line width follows the mean flow; the dots move with the instantaneous flow, slowed down three times.
+      <b>Red</b>: mean flow up by more than 20% or changed direction. The right side of the body is on the left. Sketch, not to scale.
+    </p>
+    <script>
+      (async function () {
+        "use strict";
+        const V = window.Viewer;
+        const host = document.getElementById("map");
+        /* id: name, start, end (positive flow runs from start to end), value label position */
+        const ART = {
+          RICA: ["Right internal carotid artery (ICA)", [178, 903], [263, 452], [142, 660]],
+          LICA: ["Left internal carotid artery (ICA)", [815, 903], [730, 452], [850, 660]],
+          RICA2: ["Right ICA, upper end", [263, 452], [285, 375], null],
+          LICA2: ["Left ICA, upper end", [730, 452], [711, 375], null],
+          RVA: ["Right vertebral artery (VA)", [412, 927], [497, 818], [402, 868]],
+          LVA: ["Left vertebral artery (VA)", [583, 927], [497, 818], [592, 868]],
+          BA: ["Basilar artery (BA)", [497, 818], [497, 682], [552, 762]],
+          RP1: ["Right posterior cerebral artery, first segment (P1)", [497, 682], [380, 632], [452, 616]],
+          LP1: ["Left posterior cerebral artery, first segment (P1)", [497, 682], [613, 632], [546, 616]],
+          RP2: ["Right posterior cerebral artery (PCA)", [380, 632], [301, 779], [292, 704]],
+          LP2: ["Left posterior cerebral artery (PCA)", [613, 632], [693, 779], [700, 704]],
+          RPCoA: ["Right posterior communicating artery (PCoA)", [380, 632], [266, 455], [388, 530]],
+          LPCoA: ["Left posterior communicating artery (PCoA)", [613, 632], [727, 455], [608, 530]],
+          RMCA: ["Right middle cerebral artery (MCA)", [285, 375], [55, 314], [130, 294]],
+          LMCA: ["Left middle cerebral artery (MCA)", [711, 375], [938, 314], [866, 294]],
+          RA1: ["Right anterior cerebral artery, first segment (A1)", [285, 375], [424, 216], [296, 270]],
+          LA1: ["Left anterior cerebral artery, first segment (A1)", [711, 375], [571, 216], [704, 270]],
+          RA2: ["Right anterior cerebral artery (ACA)", [424, 216], [405, 45], [356, 116]],
+          LA2: ["Left anterior cerebral artery (ACA)", [571, 216], [588, 45], [640, 116]],
+          ACoA: ["Anterior communicating artery (ACoA)", [571, 216], [424, 216], [497, 184]],
+        };
+        const NAMES = [
+          ["ACA", 405, 28],
+          ["ACA", 588, 28],
+          ["ACoA", 497, 258],
+          ["MCA", 62, 370],
+          ["MCA", 932, 370],
+          ["PCoA", 412, 572],
+          ["PCoA", 584, 572],
+          ["PCA", 298, 815],
+          ["PCA", 696, 815],
+          ["BA", 456, 762],
+          ["VA", 405, 962],
+          ["VA", 590, 962],
+          ["ICA", 178, 940],
+          ["ICA", 815, 940],
+        ];
+        const D = await V.load("flows.json", host);
+        const state = { c: "blocked", art: "ACoA", play: !matchMedia("(prefers-reduced-motion: reduce)").matches };
+        const fmt = (q) => (Math.abs(q) < 0.01 ? "<0.01" : Math.abs(q).toFixed(2));
+        const width = (q) => Math.max(3, 5 * Math.abs(q));
+
+        const svg = V.el(
+          "svg",
+          { viewBox: "0 0 1000 975", role: "group", "aria-label": "Sketch of the circle of Willis; each artery is a button" },
+          host
+        );
+        const parts = {};
+        for (const id in ART) {
+          const [name, a, b, pos] = ART[id];
+          const d = `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+          const g = V.el("g", { class: "art", role: "button", tabindex: "0", "aria-label": name }, svg);
+          parts[id] = {
+            g,
+            halo: V.el("path", { class: "halo", d }, g),
+            vessel: V.el("path", { class: "vessel", d }, g),
+            dots: V.el("path", { class: "dots", d }, g),
+            offset: 0,
+            text: pos ? V.el("text", { x: pos[0], y: pos[1], "text-anchor": "middle" }, svg) : null,
+          };
+          V.el("path", { class: "hit", d }, g);
+          const pick = () => {
+            state.art = id;
+            select();
+          };
+          g.addEventListener("click", pick);
+          g.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            pick();
+          });
+        }
+        for (const [t, x, y] of NAMES) V.el("text", { class: "name", x, y, "text-anchor": "middle" }, svg).textContent = t;
+        const cross = V.el(
+          "path",
+          { d: "M202 660l38 38M240 660l-38 38", style: "stroke: var(--fg)", "stroke-width": 8, "stroke-linecap": "round" },
+          svg
+        );
+
+        const wave = V.chart(document.getElementById("wave"));
+        let hover = null;
+
+        function changed(id) {
+          const n = D.normal[id].mean,
+            b = D.blocked[id].mean;
+          return n * b < 0 || Math.abs(b) > 1.2 * Math.abs(n);
+        }
+
+        function drawMap() {
+          const blocked = state.c === "blocked";
+          cross.setAttribute("visibility", blocked ? "visible" : "hidden");
+          for (const id in ART) {
+            const p = parts[id],
+              q = D[state.c][id].mean;
+            const off = blocked && id === "RICA";
+            const w = off ? 4 : width(q);
+            p.vessel.setAttribute("stroke-width", w);
+            p.vessel.style.stroke = off ? "var(--fg2)" : blocked && changed(id) ? "var(--red)" : "var(--blue)";
+            if (off) p.vessel.setAttribute("stroke-dasharray", "14 12");
+            else p.vessel.removeAttribute("stroke-dasharray");
+            p.halo.setAttribute("stroke-width", w + 18);
+            p.dots.setAttribute("visibility", off ? "hidden" : "visible");
+            p.dots.setAttribute("stroke-width", Math.max(4, Math.min(w * 0.45, 7)));
+            p.dots.setAttribute("stroke-dasharray", "0.1 26");
+            if (p.text) p.text.textContent = off ? "" : fmt(q);
+          }
+        }
+
+        function select() {
+          const id = state.art;
+          for (const k in parts) parts[k].g.setAttribute("aria-pressed", String(k === id));
+          const n = D.normal[id],
+            b = D.blocked[id];
+          document.getElementById("name").textContent = ART[id][0];
+          document.getElementById("q-n").textContent = fmt(n.mean);
+          document.getElementById("q-b").textContent = id === "RICA" ? "0" : fmt(b.mean);
+          const rev = n.mean * b.mean < 0;
+          document.getElementById("dir").textContent = rev ? "Changes direction" : "Same direction";
+          if (id === "RICA") document.getElementById("dir").textContent = "Blocked";
+          document.getElementById("q-d").textContent =
+            rev || Math.abs(n.mean) < 0.1
+              ? "–"
+              : ((b.mean / n.mean - 1) * 100)
+                  .toFixed(0)
+                  .replace(/^(?=\d)/, "+")
+                  .replace("-", "−") + "%";
+          /* positive = direction of the mean flow in the blocked case, except in the blocked artery itself */
+          const s = b.mean < 0 ? -1 : 1;
+          const pts = (w) => w.map((v, i) => [i / 100, s * v]).concat([[1, s * w[0]]]);
+          const series = [
+            { name: "Normal", color: "--blue", pts: pts(n.wave) },
+            { name: "Blocked", color: "--red", dash: "6 4", pts: pts(b.wave) },
+          ];
+          const all = series.flatMap((x) => x.pts.map((p) => p[1]));
+          const hi = Math.max(...all, 0),
+            lo = Math.min(...all, 0),
+            pad = 0.06 * (hi - lo);
+          wave.set({
+            series,
+            x: [0, 1],
+            y: [lo < 0 ? lo - pad : 0, hi + pad],
+            xLabel: "Time (s)",
+            xName: "t",
+            xUnit: " s",
+            yUnit: " ml/s",
+            digits: 2,
+            height: 250,
+            label: "Flow over one heartbeat in the " + ART[id][0],
+            onCursor: (x) => (hover = x),
+          });
+        }
+
+        V.group("g-case", (v) => {
+          state.c = v;
+          drawMap();
+        });
+        const play = document.getElementById("play");
+        function showPlay() {
+          play.textContent = state.play ? "Pause" : "Play";
+          play.setAttribute("aria-pressed", String(state.play));
+        }
+        play.addEventListener("click", () => {
+          state.play = !state.play;
+          showPlay();
+        });
+
+        const SLOW = 3;
+        let t = 0,
+          last = null;
+        function frame(now) {
+          const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.1) / SLOW;
+          last = now;
+          if (state.play) {
+            t = (t + dt) % 1;
+            const i = Math.floor(t * 100) % 100;
+            for (const id in parts) {
+              const p = parts[id];
+              p.offset = (p.offset - D[state.c][id].wave[i] * 90 * dt) % 26.1;
+              p.dots.setAttribute("stroke-dashoffset", p.offset.toFixed(2));
+            }
+            if (hover === null) wave.cursor(t);
+          }
+          requestAnimationFrame(frame);
+        }
+        showPlay();
+        drawMap();
+        select();
+        V.fitFrame();
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>

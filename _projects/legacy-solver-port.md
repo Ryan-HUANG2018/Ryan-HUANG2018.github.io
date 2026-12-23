@@ -111,6 +111,12 @@ With a bifurcation version of the same code (not yet ported), we simulated pulsa
   </figure>
 </div>
 
+The viewer below shows the wall shear stress and the OSI along eight lines on the walls of the two branches, and how the wall shear stress follows the inlet velocity over a heartbeat.
+
+<div class="rh-figs is-single">
+  <iframe src="{{ '/assets/html/inlet-waveforms/index.html' | relative_url }}" title="Interactive charts of wall shear stress and oscillatory shear index for three inlet waveforms" loading="lazy" style="width: 100%; height: 740px; border: 0; background: transparent;"></iframe>
+</div>
+
 Flow separation, the position and magnitude of the peak wall shear stress at peak systole, and the maximum time-averaged wall shear stress were remarkably similar for all three waveforms. The clearest difference is in the oscillatory shear index (OSI), whose maximum and mean values grow with the pulsatility index of the waveform. Along the planar branch, the peak OSI for waveform C was 8.7% higher than for the other waveforms; on the non-planar branch, its curvature largely offset the effect of the waveform. These small differences suggest that a suitably scaled simplified waveform is a reasonable inlet condition when a patient's own waveform is not available.
 
-Figures redrawn from the original post-processing data of Q. Huang, J. Sun and C. Xu, "Effects of waveform shape of pulsatile blood flow on hemodynamics in an artery bifurcation model", _Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science_ 235(2), 428–440 (2021), [doi:10.1177/0954406220911397](https://doi.org/10.1177/0954406220911397).
+Figures and viewer drawn from the original post-processing data of Q. Huang, J. Sun and C. Xu, "Effects of waveform shape of pulsatile blood flow on hemodynamics in an artery bifurcation model", _Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science_ 235(2), 428–440 (2021), [doi:10.1177/0954406220911397](https://doi.org/10.1177/0954406220911397).
