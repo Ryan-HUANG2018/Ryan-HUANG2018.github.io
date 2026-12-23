@@ -1492,6 +1492,7 @@ a.rh-news-item:hover .rh-news-text {
 
 // Player with a known video aspect ratio (media_aspect): show the whole frame.
 .rh-player-media.has-aspect {
+  width: 100%; // max-height would otherwise shrink the width on low screens
   height: auto;
   max-height: 80vh;
   background: var(--rh-media);
