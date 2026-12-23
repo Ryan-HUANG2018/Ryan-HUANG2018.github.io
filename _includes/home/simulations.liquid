@@ -3,7 +3,7 @@
 {% assign featured_sim = sims | where: 'featured', true | first %}
 {% unless featured_sim %}{% assign featured_sim = sims.first %}{% endunless %}
 <div class="rh-section-head">
-  {% include section_title.liquid title='Simulations' sub='Cases from my in-house solvers, OpenFOAM, ANSYS Fluent and an open-source ocean model. Hover a card to play it.' %}
+  {% include section_title.liquid title='Simulations' sub='Cases from my in-house solvers, OpenFOAM, ANSYS Fluent and open-source river and ocean models. Hover a card to play it.' %}
   <div class="rh-filters" role="group" aria-label="Filter simulations by category">
     <button type="button" class="rh-chip is-active" data-rh-filter="all" aria-pressed="true">All</button>
     {% for category in page.simulations.categories %}
