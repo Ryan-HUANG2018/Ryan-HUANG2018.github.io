@@ -889,6 +889,85 @@ body {
   }
 }
 
+// Outreach & teaching demos (_data/outreach.yml): one wide card per demo, with three stills under it
+.rh-demo {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  border-radius: var(--rh-r-xl);
+  overflow: hidden;
+}
+
+.rh-demo-media {
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--rh-r-xl) - 8px);
+  }
+}
+
+.rh-demo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+}
+
+.rh-demo-kicker {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--rh-text-body);
+}
+
+.rh-demo-title {
+  margin: 0;
+  font-size: 28px;
+  color: var(--rh-text);
+}
+
+.rh-demo-blurb {
+  margin: 0;
+  color: var(--rh-text-body);
+}
+
+.rh-demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+}
+
+.rh-demo-scenes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .rh-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rh-demo-text {
+    padding: 20px;
+  }
+
+  .rh-demo-scenes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+
+    .rh-field-k {
+      font-size: 10px;
+      letter-spacing: 0;
+      white-space: normal;
+    }
+  }
+}
+
 // Publications
 
 .publications ol.bibliography,

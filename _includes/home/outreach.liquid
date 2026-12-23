@@ -1,0 +1,40 @@
+{% comment %} "Outreach & teaching demos": interactive pages for classrooms and the public. Data: _data/outreach.yml. Hidden while the list is empty. {% endcomment %}
+{% assign demos = site.data.outreach %}
+{% if demos and demos.size > 0 %}
+  <section id="outreach" class="rh-section">
+    <div class="rh-section-head">
+      {% include section_title.liquid title='Outreach & teaching demos' sub='Fluid dynamics to play with, for classrooms and anyone curious.' %}
+    </div>
+    {% for demo in demos %}
+      <div class="rh-card rh-demo">
+        <a class="rh-demo-media" href="{{ demo.url }}">
+          <img src="{{ demo.img | relative_url }}" alt="{{ demo.alt | escape }}" loading="lazy">
+        </a>
+        <div class="rh-demo-text">
+          <div class="rh-mono rh-demo-kicker">{{ demo.kicker }}</div>
+          <h3 class="rh-demo-title">{{ demo.title }}</h3>
+          <p class="rh-demo-blurb">{{ demo.blurb }}</p>
+          <div class="rh-demo-links">
+            <a class="rh-btn rh-btn-solid" href="{{ demo.url }}">Try it ↗</a>
+            {% if demo.code %}
+              <a class="rh-mono rh-section-link" href="{{ demo.code }}">source code →</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% if demo.scenes %}
+        <div class="rh-design rh-demo-scenes">
+          {% for scene in demo.scenes %}
+            <figure class="rh-field-item rh-design-item">
+              <img src="{{ scene.src | relative_url }}" alt="{{ scene.alt | escape }}" loading="lazy">
+              <figcaption>
+                <span class="rh-field-t">{{ scene.title }}</span>
+                <span class="rh-field-k rh-mono">{{ scene.note | upcase }}</span>
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </section>
+{% endif %}
