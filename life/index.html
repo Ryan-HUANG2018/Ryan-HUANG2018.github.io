@@ -349,7 +349,12 @@ body.flat #gl,body.flat #labels{display:none}
 /* travel */
 .tvmap{position:relative;border-radius:16px;overflow:hidden;background:#1C2342;aspect-ratio:16/10}
 .tvmap svg{width:100%;height:100%;display:block}
-.tvmap .city{cursor:pointer}
+.tvmap .city,.tvmap .rg{cursor:pointer}
+.tvtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tvtabs button{border:0;font-size:13px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.12);color:inherit}
+.tvtabs button.on{background:var(--lime);color:#1C2342;font-weight:600}
+.pc .nav{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.pc .nav button{border:0;width:34px;height:34px;border-radius:50%;background:#1C2342;color:#fff}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
 .pills span{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
 .pills b{color:var(--lime);font-family:var(--f-display);font-weight:400;font-size:15px;margin-right:3px}
@@ -854,11 +859,17 @@ window.SITE = {
       "subtitle": "Postcards.",
       "data": {
         "home": "布里斯班",
+        "regions": {
+          "cn": "中国",
+          "au": "澳大利亚",
+          "us": "美国"
+        },
         "cities": [
           {
             "name": "布里斯班",
             "lat": -27.47,
             "lng": 153.03,
+            "region": "au",
             "photo": "",
             "note": "大本营"
           },
@@ -866,6 +877,7 @@ window.SITE = {
             "name": "堪培拉",
             "lat": -35.28,
             "lng": 149.13,
+            "region": "au",
             "photo": "../assets/img/life/canberra-2021.jpg",
             "note": "Mount Ainslie，2021"
           },
@@ -873,6 +885,7 @@ window.SITE = {
             "name": "悉尼",
             "lat": -33.87,
             "lng": 151.21,
+            "region": "au",
             "photo": "../assets/img/life/christmas-2018.jpg",
             "note": "圣诞节，2018"
           },
@@ -880,6 +893,7 @@ window.SITE = {
             "name": "Kiama",
             "lat": -34.67,
             "lng": 150.85,
+            "region": "au",
             "photo": "../assets/img/life/rocky-coast-2023.jpg",
             "note": "礁石海岸，2023"
           },
@@ -887,6 +901,7 @@ window.SITE = {
             "name": "大洋路",
             "lat": -38.68,
             "lng": 143.39,
+            "region": "au",
             "photo": "../assets/img/life/coast-2022.jpg",
             "note": "海岸线，2022"
           },
@@ -894,6 +909,7 @@ window.SITE = {
             "name": "西雅图",
             "lat": 47.61,
             "lng": -122.33,
+            "region": "us",
             "photo": "../assets/img/life/seattle-2019.jpg",
             "note": "太空针塔，2019"
           },
@@ -901,6 +917,7 @@ window.SITE = {
             "name": "洛杉矶",
             "lat": 34.05,
             "lng": -118.24,
+            "region": "us",
             "photo": "../assets/img/life/lakers-2020.jpg",
             "note": "湖人比赛，2020"
           },
@@ -908,6 +925,7 @@ window.SITE = {
             "name": "圣迭戈",
             "lat": 32.72,
             "lng": -117.16,
+            "region": "us",
             "photo": "../assets/img/life/palms-2020.jpg",
             "note": "棕榈树下，2020"
           },
@@ -915,8 +933,77 @@ window.SITE = {
             "name": "深圳",
             "lat": 22.54,
             "lng": 114.06,
+            "region": "cn",
             "photo": "../assets/img/life/tsinghua-sigs-2023.jpg",
             "note": "清华深圳国际研究生院，2023"
+          },
+          {
+            "name": "广州",
+            "lat": 23.13,
+            "lng": 113.26,
+            "region": "cn",
+            "side": "left",
+            "photo": "",
+            "note": "广东"
+          },
+          {
+            "name": "上海",
+            "lat": 31.23,
+            "lng": 121.47,
+            "region": "cn",
+            "photo": "",
+            "note": ""
+          },
+          {
+            "name": "南京",
+            "lat": 32.06,
+            "lng": 118.8,
+            "region": "cn",
+            "side": "left",
+            "photo": "",
+            "note": "江苏"
+          },
+          {
+            "name": "常州",
+            "lat": 31.81,
+            "lng": 119.97,
+            "region": "cn",
+            "photo": "",
+            "note": "江苏"
+          },
+          {
+            "name": "杭州",
+            "lat": 30.27,
+            "lng": 120.15,
+            "region": "cn",
+            "side": "left",
+            "photo": "",
+            "note": "浙江"
+          },
+          {
+            "name": "青岛",
+            "lat": 36.07,
+            "lng": 120.38,
+            "region": "cn",
+            "photo": "",
+            "note": "山东"
+          },
+          {
+            "name": "日照",
+            "lat": 35.42,
+            "lng": 119.53,
+            "region": "cn",
+            "side": "left",
+            "photo": "",
+            "note": "山东"
+          },
+          {
+            "name": "大连",
+            "lat": 38.91,
+            "lng": 121.61,
+            "region": "cn",
+            "photo": "",
+            "note": "辽宁"
           }
         ]
       }
@@ -1002,6 +1089,7 @@ window.SITE = {
 </script>
 <!-- ========= 以下是程序，一般不用改 ========= -->
 <script src="yard.js"></script>
+<script src="land.js"></script>
 <script src="study.js"></script>
 <script src="i18n.js"></script>
 <script>
@@ -1144,7 +1232,7 @@ const RENDER = {
   },
   travel(m) { const d = m.data || {}, cs = d.cities || [], ph = cs.filter(c => c.photo);
     if (m.style === "album") return head(m) + `<div class="hb"><section class="w2" style="--hbg:#FCE4EC"><div class="hbh"><span class="ic">${icon("camera")}</span><h4>旅途相册<small>album</small></h4></div><div class="album">${(ph.length ? ph : cs).map((c, i) => `<button type="button" data-city="${cs.indexOf(c)}" style="--r:${(i % 2 ? 2 : -2)}deg">${c.photo ? `<img loading="lazy" src="${esc(c.photo)}" alt="${esc(c.name)}">` : `<div style="width:110px;height:110px;display:grid;place-items:center;font-family:var(--f-display);font-size:36px;background:linear-gradient(135deg,#F9C6CC,#AFC3E6);color:#fff">${esc(c.name.charAt(0))}</div>`}<span>${esc(c.name)}</span></button>`).join("")}</div></section><section class="w1" style="--hbg:#F6EFD9"><div id="pc"></div></section></div>`;
-    return head(m) + `<div class="hb"><section class="w2 dark"><div class="hbh" style="justify-content:space-between;flex-wrap:wrap"><h4>足迹地图<small>map</small></h4><div class="pills"><span><b>${cs.length}</b>个地方</span><span><b>${ph.length}</b>张照片</span></div></div><div class="tvmap" id="tvmap"></div><p style="font-size:12px;opacity:.6">● 去过　◎ 有照片　点城市看明信片</p></section><section class="w1" style="--hbg:#F6EFD9"><div class="hbh"><span class="ic">${icon("mail")}</span><h4>明信片<small>postcard</small></h4></div><div id="pc"></div></section>
+    return head(m) + `<div class="hb"><section class="w2 dark"><div class="hbh" style="justify-content:space-between;flex-wrap:wrap"><h4>足迹地图<small>map</small></h4><div class="pills"><span><b>${cs.length}</b>个地方</span><span><b>${ph.length}</b>张照片</span></div></div><div class="tvtabs" id="tvtabs"></div><div class="tvmap" id="tvmap"></div><p style="font-size:12px;opacity:.6">点国家放大，再点城市看明信片</p></section><section class="w1" style="--hbg:#F6EFD9"><div class="hbh"><span class="ic">${icon("mail")}</span><h4>明信片<small>postcard</small></h4></div><div id="pc"></div></section>
       ${ph.length ? `<section class="wide" style="--hbg:#FCE4EC"><div class="hbh"><span class="ic">${icon("camera")}</span><h4>旅途相册<small>album</small></h4></div><div class="album">${ph.map((c, i) => `<button type="button" data-city="${cs.indexOf(c)}" style="--r:${(i % 2 ? 2 : -2)}deg"><img loading="lazy" src="${esc(c.photo)}" alt="${esc(c.name)}"><span>${esc(c.name)}</span></button>`).join("")}</div></section>` : ""}
       <section class="wide" style="--hbg:#E2E9F6"><div class="hbh"><span class="ic">${icon("pin")}</span><h4>城市索引<small>index</small></h4></div><div class="stamps">${cs.map((c, i) => `<span role="button" tabindex="0" data-city="${i}" style="--r:${((i * 37) % 9) - 4}deg;--sc:${["#E2434F", "#1C2342", "#5B7BB8", "#7E9A76"][i % 4]};cursor:pointer">${c.photo ? "📷 " : ""}${esc(c.name)}</span>`).join("")}</div></section></div>`;
   },
@@ -1203,24 +1291,35 @@ const INIT = {
   hobbies(m, root) { const items = (m.data || {}).items || [];
     root.querySelectorAll(".wg").forEach((el, i) => { const h = items[i], f = WIDGETS[el.dataset.w]; if (f) f(el, h, root); }); },
   travel(m, root) { const cs = (m.data || {}).cities || []; if (!cs.length) return;
-    const show = i => { const c = cs[i]; if (!c) return; const pc = root.querySelector("#pc"); const h = [...c.name].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-      pc.innerHTML = `<div class="pc" style="--c1:${["#F9C6CC", "#AFC3E6", "#D6F04F", "#FFE3CF"][h % 4]};--c2:${["#AFC3E6", "#E9DDF5", "#7E9A76", "#E2434F"][h % 4]}"><div class="ph">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" data-full="${esc(c.photo)}">` : esc(c.name.charAt(0))}</div><h5>${esc(c.name)}</h5>${c.memory ? `<span class="mm">${esc(c.memory.title)} · ${esc(c.memory.date || "")}</span><p>${esc(c.memory.story || "")}</p>` : `<p>${esc(c.note || "这里的故事，正在整理。")}</p>`}</div>`;
+    let R = "all", drawMap = null;
+    const show = (i, k = 0) => { const c = cs[i]; if (!c) return; const P = c.photos && c.photos.length ? c.photos : c.photo ? [[c.photo, c.note]] : [], cur = P[k]; const pc = root.querySelector("#pc"); const h = [...c.name].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+      pc.innerHTML = `<div class="pc" style="--c1:${["#F9C6CC", "#AFC3E6", "#D6F04F", "#FFE3CF"][h % 4]};--c2:${["#AFC3E6", "#E9DDF5", "#7E9A76", "#E2434F"][h % 4]}"><div class="ph">${cur ? `<img src="${esc(cur[0])}" alt="${esc(c.name)}" data-full="${esc(cur[0])}">` : esc(c.name.charAt(0))}</div><h5>${esc(c.name)}</h5>${c.memory ? `<span class="mm">${esc(c.memory.title)} · ${esc(c.memory.date || "")}</span><p>${esc(c.memory.story || "")}</p>` : `<p>${esc((cur && cur[1]) || c.note || "")}</p>`}${P.length > 1 ? `<div class="nav"><button type="button" aria-label="上一张">‹</button><span>${k + 1} / ${P.length}</span><button type="button" aria-label="下一张">›</button></div>` : ""}</div>`;
+      pc.querySelectorAll(".nav button").forEach((b, d) => { b.onclick = () => show(i, (k + (d ? 1 : P.length - 1)) % P.length); });
       const im = pc.querySelector("img[data-full]"); if (im) im.onclick = () => lightbox(im.dataset.full, c.name);
+      if (drawMap && R !== "all" && c.region !== R) drawMap(c.region);
       root.querySelectorAll(".tvmap .city").forEach(g => g.classList.toggle("sel", +g.dataset.city === i));
       root.querySelectorAll(".tvmap .city circle.ring").forEach(r => r.setAttribute("r", +r.parentNode.dataset.city === i ? 11 : 0)); };
     const map = root.querySelector("#tvmap");
-    if (map) { const W = 760, H = 475, P = 60; const lats = cs.map(c => +c.lat), lngs = cs.map(c => +c.lng);
-      let [a0, a1, o0, o1] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
-      if (a1 - a0 < 4) { a0 -= 2; a1 += 2; } if (o1 - o0 < 6) { o0 -= 3; o1 += 3; }
-      const sx = (W - 2 * P) / (o1 - o0), sy = (H - 2 * P) / (a1 - a0), s = Math.min(sx, sy * 1.15);
-      const cx = (o0 + o1) / 2, cy = (a0 + a1) / 2, pr = c => [W / 2 + (c.lng - cx) * s, H / 2 - (c.lat - cy) * s / 1.15];
-      const home = cs.find(c => c.name === (m.data || {}).home) || cs[0], hp = pr(home);
-      let g = ""; for (let x = 20; x < W; x += 26) for (let y = 20; y < H; y += 26) g += `<circle cx="${x}" cy="${y}" r="1.3" fill="#AFC3E6" opacity=".22"/>`;
-      const arcs = cs.filter(c => c !== home).map(c => { const p = pr(c), mx = (hp[0] + p[0]) / 2, my = (hp[1] + p[1]) / 2 - Math.hypot(p[0] - hp[0], p[1] - hp[1]) * .25; return `<path d="M${hp[0]} ${hp[1]}Q${mx} ${my} ${p[0]} ${p[1]}" stroke="${COL().lime}" stroke-width="1.4" fill="none" stroke-dasharray="4 5" opacity=".55"/>`; }).join("");
-      const LP = []; cs.map((c, i) => [i, ...pr(c)]).sort((a, b) => a[2] - b[2]).forEach(([i, x, y]) => { const left = x > W - 150; let ly = y + 6; LP.filter(Boolean).filter(q => Math.abs(q.x - x) < 110).forEach(q => { if (ly < q.ly + 21) ly = q.ly + 21; }); LP[i] = { x, ly, left }; }); const dots = cs.map((c, i) => { const [x, y] = pr(c), lp = LP[i]; return `<g class="city" data-city="${i}"><circle class="ring" cx="${x}" cy="${y}" r="0" fill="none" stroke="${COL().lime}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${c === home ? 9 : 7}" fill="${c === home ? COL().lime : "#F9C6CC"}" stroke="${c.photo ? "#fff" : "none"}" stroke-width="2.5"/><text x="${lp.left ? x - 26 : x + 11}" y="${lp.ly}" text-anchor="${lp.left ? "end" : "start"}" font-size="18" fill="#E9EEF8" font-family="system-ui">${esc(c.name)}</text><circle cx="${x}" cy="${y}" r="16" fill="transparent"/></g>`; }).join("");
-      map.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${arcs}${dots}</svg>`;
+    const bind = el => { el.addEventListener("click", () => show(+el.dataset.city)); el.addEventListener("keydown", e => { if (e.key === "Enter") show(+el.dataset.city); }); };
+    if (map) { const W = 760, H = 475, REG = (m.data || {}).regions || {}, keys = Object.keys(REG).filter(k => cs.some(c => c.region === k)), L = window.LAND || {}, home = cs.find(c => c.name === (m.data || {}).home) || cs[0];
+      const wrap = x => x < -30 ? x + 360 : x; // 总图以太平洋为中心，美洲放右边
+      drawMap = k => { R = k; const Z = map.clientWidth && map.clientWidth < 440 ? 1.7 : 1 /* 手机上字放大 */, all = k === "all", list = cs.map((c, i) => ({ c, i })).filter(o => all || o.c.region === k), X = c => all ? wrap(+c.lng) : +c.lng;
+        const la = list.map(o => +o.c.lat), lo = list.map(o => X(o.c)), pad = all ? 14 : 1.2; let a0 = Math.min(...la) - pad, a1 = Math.max(...la) + pad, o0 = Math.min(...lo) - pad, o1 = Math.max(...lo) + pad;
+        const mid = (a0 + a1) / 2, cw = all ? 1 : Math.cos(mid * Math.PI / 180), s = Math.min((W - 60) / ((o1 - o0) * cw), (H - 40) / (a1 - a0)), cx = (o0 + o1) / 2, pr = (lng, lat) => [W / 2 + (lng - cx) * cw * s, H / 2 - (lat - mid) * s];
+        const land = (L[all ? "world" : k] || "").split("|").filter(Boolean).map(t => { const q = t.split(" ").map(v => v.split(",").map(Number)), xs = q.map(v => v[0]); if (all && q.length < 20 && Math.max(...xs) - Math.min(...xs) > 300) return ""; /* 跨 180° 的小岛 */ const f = sh => "M" + q.map(([x, y]) => pr(x + sh, y).map(v => v.toFixed(1)).join(" ")).join("L") + "Z"; return all ? f(0) + f(360) : f(0); }).join("");
+        let g = `<path d="${land}" fill="#34406E" stroke="#5B6CA3" stroke-width="1" stroke-linejoin="round"/>`;
+        if (all) { const hp = pr(X(home), +home.lat); keys.forEach(r => { const q = list.filter(o => o.c.region === r).map(o => pr(X(o.c), +o.c.lat)), x = q.reduce((t, v) => t + v[0], 0) / q.length, y = q.reduce((t, v) => t + v[1], 0) / q.length;
+            if (r !== home.region) g += `<path d="M${hp[0]} ${hp[1]}Q${(hp[0] + x) / 2} ${(hp[1] + y) / 2 - Math.hypot(x - hp[0], y - hp[1]) * .22} ${x} ${y}" stroke="${COL().lime}" stroke-width="1.6" fill="none" stroke-dasharray="4 5" opacity=".6"/>`;
+            g += q.map(v => `<circle cx="${v[0]}" cy="${v[1]}" r="5" fill="#F9C6CC"/>`).join("");
+            const right = x > W - 190; g += `<g class="rg" role="button" tabindex="0" data-rg="${r}"><circle cx="${x}" cy="${y}" r="30" fill="${COL().lime}" fill-opacity=".16" stroke="${COL().lime}" stroke-width="1.5"/><text x="${right ? x - 38 : x + 38}" y="${y + 7}" text-anchor="${right ? "end" : "start"}" font-size="${21 * Z}" font-weight="600" fill="#fff" font-family="system-ui">${esc(REG[r])}</text><text x="${right ? x - 38 : x + 38}" y="${y + 7 + 20 * Z}" text-anchor="${right ? "end" : "start"}" font-size="${15 * Z}" fill="${COL().lime}" font-family="system-ui">${q.length}</text></g>`; }); }
+        else { const LP = []; list.map(o => { const [x, y] = pr(X(o.c), +o.c.lat); return { o, x, y, left: o.c.side ? o.c.side === "left" : x > W - 130 }; }).sort((a, b) => a.y - b.y).forEach(v => { let ly = v.y + 6; LP.filter(q => q.left === v.left && Math.abs(q.x - v.x) < 110 * Z).forEach(q => { if (ly < q.ly + 21 * Z) ly = q.ly + 21 * Z; }); v.ly = ly; LP.push(v); });
+          g += LP.map(({ o: { c, i }, x, y, ly, left }) => `<g class="city" role="button" tabindex="0" data-city="${i}"><circle class="ring" cx="${x}" cy="${y}" r="0" fill="none" stroke="${COL().lime}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${c === home ? 9 : 7}" fill="${c === home ? COL().lime : "#F9C6CC"}" stroke="${c.photo ? "#fff" : "none"}" stroke-width="2.5"/><text x="${left ? x - 13 : x + 13}" y="${ly}" text-anchor="${left ? "end" : "start"}" font-size="${18 * Z}" fill="#fff" stroke="#1C2342" stroke-width="4" paint-order="stroke" font-family="system-ui">${esc(c.name)}</text><circle cx="${x}" cy="${y}" r="13" fill="transparent"/></g>`).join(""); }
+        map.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`; map.querySelectorAll("[data-city]").forEach(bind);
+        map.querySelectorAll("[data-rg]").forEach(el => { el.addEventListener("click", () => drawMap(el.dataset.rg)); el.addEventListener("keydown", e => { if (e.key === "Enter") drawMap(el.dataset.rg); }); });
+        const tabs = root.querySelector("#tvtabs"); tabs.innerHTML = [["all", "全部"], ...keys.map(r => [r, REG[r]])].map(([r, t]) => `<button type="button" class="${r === k ? "on" : ""}" aria-pressed="${r === k}" data-tab="${r}">${esc(t)}</button>`).join(""); tabs.querySelectorAll("button").forEach(b => { b.onclick = () => drawMap(b.dataset.tab); }); };
+      drawMap("all");
     }
-    root.querySelectorAll("[data-city]").forEach(el => { el.addEventListener("click", () => show(+el.dataset.city)); el.addEventListener("keydown", e => { if (e.key === "Enter") show(+el.dataset.city); }); });
+    root.querySelectorAll(".album [data-city], .stamps [data-city]").forEach(bind);
     show(Math.max(0, cs.findIndex(c => c.memory || c.photo)));
   },
   contact(m, root) { const d = m.data || {};
@@ -1430,7 +1529,9 @@ addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#lightbox").
 const LOADER = (() => { const ring = $("#ring"), N = 24, cols = ["#FFFDF9", "#F9C6CC", "#E2434F", "#D6F04F", "#AFC3E6", "#F4EEE6"]; const beads = [];
   for (let i = 0; i < N; i++) { const b = document.createElement("i"), a = i / N * Math.PI * 2 - Math.PI / 2; b.style.left = 50 + Math.cos(a) * 42 + "%"; b.style.top = 50 + Math.sin(a) * 42 + "%"; b.style.background = cols[i % cols.length]; ring.appendChild(b); beads.push(b); }
   let p = 0, target = .12; const iv = setInterval(() => { p += (target - p) * .15; $("#pct").textContent = Math.round(p * 100); beads.forEach((b, i) => b.classList.toggle("on", i / N < p)); }, 60);
-  return { to(v, txt) { target = Math.max(target, v); if (txt) $("#ltxt").textContent = txt; }, done() { target = 1; setTimeout(() => { clearInterval(iv); $("#pct").textContent = 100; beads.forEach(b => b.classList.add("on")); $("#loader").classList.add("done"); }, 500); } };
+  const show = () => { $("#pct").textContent = Math.round(p * 100); beads.forEach((b, i) => b.classList.toggle("on", i / N < p)); };
+  // step：立刻画出进度，再把主线程让给浏览器一帧。搭场景的代码会占住主线程，不让一帧的话数字会一直停在 3%
+  return { step(v, txt) { p = target = Math.max(target, v); if (txt) $("#ltxt").textContent = txt; show(); return new Promise(ok => { const t = setTimeout(ok, 80); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); ok(); }, 0)); }); }, to(v, txt) { target = Math.max(target, v); if (txt) $("#ltxt").textContent = txt; }, done() { target = 1; setTimeout(() => { clearInterval(iv); $("#pct").textContent = 100; beads.forEach(b => b.classList.add("on")); $("#loader").classList.add("done"); }, 500); } };
 })();
 (() => { // 字体：先走国内可访问的镜像，失败再走国际
   const fam = "family=Gloock&family=Caveat:wght@500;700&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&family=ZCOOL+KuaiLe&display=swap";
@@ -1896,7 +1997,7 @@ function buildAvatar(K, cfg) {
 /* ---------- 把所有东西组装起来 ---------- */
 async function boot3D() {
   if (!webglOK()) return false;
-  LOADER.to(.2, "正在请 3D 引擎…");
+  await LOADER.step(.1, "正在请 3D 引擎…");
   const T = await loadThree(); if (!T) return false;
   const room = SITE.room && typeof SITE.room === "object" ? SITE.room : null;
   const CUSTOM = { name: "小房间", loading: "正在布置房间…", P: Object.assign({}, SCENES.studio.P, { lights: false }), build() {} };
@@ -1904,7 +2005,7 @@ async function boot3D() {
   if (!preset) { preset = (SITE.scene === "custom" || room) ? CUSTOM : SCENES.studio; if (SITE.scene && SITE.scene !== "custom" && !room) { console.warn("没有这个场景：" + SITE.scene); setTimeout(() => toast("没有找到场景「" + SITE.scene + "」，先用工作台代替"), 2500); } }
   const P = Object.assign({}, preset.P, (room && room.colors) || {});
   { const q = location.search.match(/[?&]base=(\w+)/); P.base = q ? q[1] : (SITE.base || (room && room.base) || preset.P.base || "island"); }
-  LOADER.to(.45, (room && room.loading) || preset.loading);
+  await LOADER.step(.3, (room && room.loading) || preset.loading);
   const canvas = $("#gl"), phone = isPhone();
   let renderer; try { renderer = new T.WebGLRenderer({ canvas, antialias: !phone, alpha: true, powerPreference: "high-performance" }); } catch (e) { return false; }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, phone ? 1.5 : 2)); renderer.setClearColor(0x000000, 0);
@@ -1913,10 +2014,11 @@ async function boot3D() {
   const hemi = new T.HemisphereLight("#FFFFFF", "#B8A898", .5); scene.add(hemi);
   const sun = new T.DirectionalLight("#FFF6EA", .62); sun.position.set(8, 16, 10); sun.castShadow = true; sun.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 50 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; scene.add(sun);
-  YARD.init(T, renderer, scene); YARD.sun(sun);
+  renderer.debug.checkShaderErrors = false; // 不逐个等着色器编译结果，让显卡驱动并行编译
+  YARD.init(T, renderer, scene); YARD.sun(sun); await LOADER.step(.4);
   const K = makeKit(T), root = new T.Group(); scene.add(root);
   const state = { windows: [], bulbs: [], anim: [] };
-  YARD.room(root, state); state.walls = "bl"; // 院子、光照和物件的写实版本都在 yard.js
+  YARD.room(root, state); state.walls = "bl"; await LOADER.step(.55); // 院子、光照和物件的写实版本都在 yard.js
   Object.entries(YARD.props).forEach(([k, b]) => { PROP_KINDS[k] = Object.assign({}, PROP_KINDS[k], { b: (_, p) => b(_, p) }); });
   // build scene props + collect slots
   const S = { add: (...o) => o.forEach(x => root.add(x)), lampBulbs: [], lampAt: [], steamAt: [], spin: [] }, slots = [];
@@ -1935,7 +2037,7 @@ async function boot3D() {
   dGeo.setAttribute("position", new T.BufferAttribute(dPos, 3)); const dust = new T.Points(dGeo, new T.PointsMaterial({ color: "#FFFFFF", size: .06, transparent: true, opacity: .55, depthWrite: false, map: steamTex })); root.add(dust);
   // avatar
   const av = YARD.avatar(); const AVP = (room && room.avatarAt) || preset.avatarAt || [1.8, 0, 1.3]; at3(av, ...AVP); root.add(av);
-  LOADER.to(.75, "快好了…");
+  await LOADER.step(.65, "快好了…");
 
   // assign modules → slots
   const used = new Set(), items = {};
@@ -2027,7 +2129,10 @@ async function boot3D() {
     // bubble above avatar head
     if (bub.classList.contains("show")) { const v = new T.Vector3(av.position.x, 4.15, av.position.z).project(camera); bub.style.left = (v.x * .5 + .5) * W + "px"; bub.style.top = (-v.y * .5 + .5) * H + "px"; if (performance.now() > bubT || openId) bub.classList.remove("show"); }
   }
-  LOADER.to(.95); loop();
+  // 先编译着色器，编译完再画第一帧；最多等 15 秒，等不到就直接画
+  try { renderer.compile(scene, camera); const gl = renderer.getContext(), ext = gl.getExtension("KHR_parallel_shader_compile"), ps = renderer.info.programs.slice(), t0 = performance.now();
+    if (ext) for (let left = ps.length; left && performance.now() - t0 < 15000;) { left = ps.filter(q => !gl.getProgramParameter(q.program, ext.COMPLETION_STATUS_KHR)).length; await LOADER.step(.65 + .27 * (1 - left / ps.length)); } } catch (e) { console.warn(e); }
+  await LOADER.step(.95); loop();
   setTimeout(() => { LOADER.done(); setTimeout(() => say(((SITE.avatar && SITE.avatar.lines) || ["欢迎～"])[0]), 1200); }, 300);
   return true;
 }

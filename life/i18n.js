@@ -23,9 +23,10 @@ window.I18N = (() => {
     "Lake Burley Griffin，2018": "Lake Burley Griffin, 2018", "深空通信中心的天线，2018": "Antenna at the Deep Space Communication Complex, 2018", "从 Mount Ainslie 看堪培拉，2021": "Canberra from Mount Ainslie, 2021",
     "大洋路，2022": "Great Ocean Road, 2022", "Kiama，2023": "Kiama, 2023", "日落，2023": "Sunset, 2023",
     // 足迹
-    "去过的地方": "Places I've been", "悉尼": "Sydney", "大洋路": "Great Ocean Road", "西雅图": "Seattle", "洛杉矶": "Los Angeles", "圣迭戈": "San Diego", "深圳": "Shenzhen",
+    "去过的地方": "Places I've been", "悉尼": "Sydney", "大洋路": "Great Ocean Road", "西雅图": "Seattle", "洛杉矶": "Los Angeles", "圣迭戈": "San Diego", "深圳": "Shenzhen", "广州": "Guangzhou", "上海": "Shanghai", "南京": "Nanjing", "常州": "Changzhou", "杭州": "Hangzhou", "青岛": "Qingdao", "日照": "Rizhao", "大连": "Dalian",
+    "广东": "Guangdong", "江苏": "Jiangsu", "浙江": "Zhejiang", "山东": "Shandong", "辽宁": "Liaoning",
     "大本营": "Home base", "Mount Ainslie，2021": "Mount Ainslie, 2021", "圣诞节，2018": "Christmas, 2018", "礁石海岸，2023": "Rocky coast, 2023", "海岸线，2022": "Coastline, 2022", "太空针塔，2019": "Space Needle, 2019", "湖人比赛，2020": "Lakers game, 2020", "棕榈树下，2020": "Under the palms, 2020", "清华深圳国际研究生院，2023": "Tsinghua Shenzhen International Graduate School, 2023",
-    "足迹地图": "Travel map", "个地方": " places", "张照片": " photos", "● 去过　◎ 有照片　点城市看明信片": "● Visited　◎ Has a photo　Click a place for its postcard", "明信片": "Postcard", "旅途相册": "Travel album", "城市索引": "Places",
+    "足迹地图": "Travel map", "个地方": " places", "张照片": " photos", "点国家放大，再点城市看明信片": "Click a country to zoom in, then a place for its postcard", "全部": "All", "中国": "China", "澳大利亚": "Australia", "美国": "USA", "上一张": "Previous photo", "下一张": "Next photo", "明信片": "Postcard", "旅途相册": "Travel album", "城市索引": "Places",
     // 工作日 / 联系
     "论文、模拟动画和学术报告都在另一个网站。": "My papers, simulation videos and talks live on another site.", "学术主页": "Academic homepage", "自己做的模拟动画": "Simulation videos I made", "打开 ↗": "Open ↗",
     "给我写信": "Write to me", "你好！\n谢谢来院子里坐坐。\n想聊做饭、旅行或者别的，都可以找我。": "Hi!\nThanks for stopping by the yard.\nHappy to chat about cooking, travel or anything else.", "工作相关": "Work",
