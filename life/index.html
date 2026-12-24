@@ -508,7 +508,7 @@ body.study .hero h1 mark{color:var(--lime);background:none}
   <p id="sub"></p>
   <div class="btns" id="herobtns"></div>
 </section>
-<div class="hint" id="hint">↖ 点点院子里的东西</div>
+<div class="hint" id="hint">↖ 点点院子里的东西，点地板可以走走</div>
 <button class="chatfab" id="chatfab" type="button" hidden><i></i><span>和我聊聊</span></button>
 
 <aside id="panel" aria-hidden="true">
@@ -1389,6 +1389,8 @@ window.SITE = {
 <script src="land.js"></script>
 <script src="study.js"></script>
 <script src="i18n.js"></script>
+<script src="arcade.js"></script>
+<script src="play.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -1942,7 +1944,7 @@ function buildProps(K, S, slot, room, C, state) {
         K.at(legs, p.wall === "left" ? -5.92 : (p.x || 0), 0, p.wall === "left" ? (p.z || 0) : -5.92); S.add(legs); } }
     else { let x = p.x || 0, z = p.z || 0, r = p.rot || 0; if (p.wall === "back" && p.z == null) z = -5.3; if (p.wall === "left") { if (p.x == null) x = -5.3; if (p.rot == null) r = Math.PI / 2; } K.at(o, x, p.y || 0, z); o.rotation.y = r; }
     if (def.lamp) { if (o.userData.bulb) S.lampBulbs.push(o.userData.bulb); S.lampAt.push([o.position.x, o.userData.lampY || (p.kind === "campfire" ? 1.4 : p.kind === "fireplace" ? 1.6 : 3.4), o.position.z + (p.kind === "fireplace" ? 1.2 : 0)]); }
-    S.add(o); if (p.key) slot(String(p.key), o, p.for || []); });
+    S.add(o); if (state) (state.props = state.props || []).push({ p, o, flat: !!def.flat }); if (p.key) slot(String(p.key), o, p.for || []); });
 }
 
 /* =====================================================================
@@ -2376,7 +2378,7 @@ async function boot3D() {
   addEventListener("pointercancel", e => { endTouch(e); down = null; document.body.classList.remove("dragging"); });
   addEventListener("pointerup", e => { const wasDrag = down && down.drag; down = null; document.body.classList.remove("dragging"); if (wasDrag || e.target !== canvas) return;
     ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1)); ray.setFromCamera(ptr, camera); const h = ray.intersectObjects(hits)[0];
-    if (h) { if (h.object.userData.id === "__me") say(pick((SITE.avatar && SITE.avatar.lines) || ["你好呀～"])); else goTo(h.object.userData.id); } });
+    if (h) { if (h.object.userData.id === "__me") say(pick((SITE.avatar && SITE.avatar.lines) || ["你好呀～"])); else if (!window.PLAY.click(h.object.userData.id)) goTo(h.object.userData.id); } else window.PLAY.floor(ray); });
   canvas.addEventListener("wheel", e => { if (focusId) return; userR = Math.max(-8, Math.min(10, userR + e.deltaY * .01)); }, { passive: true });
   // avatar speech bubble
   const bub = $("#mebub"); let bubT = 0;
@@ -2392,12 +2394,13 @@ async function boot3D() {
     night: setNight
   };
   setNight(night);
+  window.PLAY.init({ T, root, scene, av, avHit, hits, hitMat, say, lightbox, props: state.props || [], panel: () => openId });
 
   // loop
   const clock = new T.Clock(); let frame = 0, blinkAt = 2;
   const tagPos = [];
   function loop() { requestAnimationFrame(loop); if (document.hidden) return; const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime; frame++;
-    if (openId && frame % 3) return;  // 面板打开时降帧省电
+    if (openId && frame % 3) return; if (window.PLAY.paused && frame % 30) return;  // 面板打开时降帧省电
     const k = 1 - Math.exp(-dt * ((down && down.drag) || pinch ? 9 : 3.2)), par = (hoverTag || down || focusId) ? 0 : .4; // 手指拖动 / 捏合时镜头跟得更紧
     cam.t.lerp(goal.t, k); cam.r += (goal.r + (focusId ? 0 : userR) - cam.r) * k;
     cam.th += (goal.th + (focusId ? 0 : userTh) + mx * .12 * par - cam.th) * k; cam.ph += (goal.ph + (focusId ? 0 : userPh) - my * .06 * par - cam.ph) * k;
@@ -2414,8 +2417,8 @@ async function boot3D() {
     // avatar idle
     const u = av.userData; u.body.position.y = Math.sin(t * 2.2) * .03; u.arms.forEach((a, i) => a.rotation.x = Math.sin(t * 2.2 + i * Math.PI) * .08);
     { const hi = bub.classList.contains("show") && !openId, w = u.arms[0]; u.laugh(hi); w.rotation.z += ((hi ? -1.85 + Math.sin(t * 9) * .22 : -.24) - w.rotation.z) * Math.min(1, dt * 7); } // 说话时挥手
-    let face = HOME.th; if (focusId && items[focusId]) { const c = items[focusId].view.t; face = Math.atan2(c.x - AVP[0], c.z - AVP[2]); } else face = Math.atan2(camera.position.x - AVP[0], camera.position.z - AVP[2]);
-    let dA = face - av.rotation.y; dA = Math.atan2(Math.sin(dA), Math.cos(dA)); av.rotation.y += dA * Math.min(1, dt * 4);
+    let face = HOME.th; if (focusId && items[focusId]) { const c = items[focusId].view.t; face = Math.atan2(c.x - av.position.x, c.z - av.position.z); } else face = Math.atan2(camera.position.x - av.position.x, camera.position.z - av.position.z);
+    let dA = face - av.rotation.y; dA = Math.atan2(Math.sin(dA), Math.cos(dA)); if (!window.PLAY.step(dt, t, cam)) av.rotation.y += dA * Math.min(1, dt * 4);
     if (t > blinkAt) { u.eyes.forEach(e => e.scale.y = .15); if (t > blinkAt + .12) { u.eyes.forEach(e => e.scale.y = 1.25); blinkAt = t + 2 + Math.random() * 3; } }
     renderer.render(scene, camera);
     // tags (screen space, keep away from nav, push apart when overlapping)
@@ -2423,6 +2426,7 @@ async function boot3D() {
     Object.values(items).forEach(it => { const v = it.anchor.clone(); v.y += it.h * .14; v.project(camera); const vis = v.z < 1; let x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; x = Math.max(70, Math.min(W - 70, x)); y = Math.max(top, Math.min(bottom, y)); tagPos.push({ it, x, y, vis }); });
     for (let pass = 0; pass < 3; pass++) for (let i = 0; i < tagPos.length; i++) for (let j = i + 1; j < tagPos.length; j++) { const a = tagPos[i], b = tagPos[j]; const gap = W < 760 ? 58 : 76; if (Math.abs(a.y - b.y) < 36 && Math.abs(a.x - b.x) < gap) { const push = (gap - Math.abs(a.x - b.x)) / 2 + .5, s = a.x <= b.x ? -1 : 1; a.x += s * push; b.x -= s * push; } }
     tagPos.forEach(p => { p.it.tag.style.translate = `${p.x}px ${p.y}px`; p.it.tag.style.opacity = p.vis ? "" : "0"; p.it.tag.classList.toggle("on", hoverId === p.it.m.id || focusId === p.it.m.id); });
+    window.PLAY.place((el, px, py, pz) => { const v = new T.Vector3(px, py, pz).project(camera); el.style.translate = `${Math.max(56, Math.min(W - 56, (v.x * .5 + .5) * W))}px ${Math.max(top, Math.min(bottom, (-v.y * .5 + .5) * H))}px`; });
     // bubble above avatar head
     if (bub.classList.contains("show")) { const v = new T.Vector3(av.position.x, 4.15, av.position.z).project(camera); bub.style.left = (v.x * .5 + .5) * W + "px"; bub.style.top = (-v.y * .5 + .5) * H + "px"; if (performance.now() > bubT || openId) bub.classList.remove("show"); }
   }
