@@ -16,6 +16,11 @@
   }
 }
 
+// 100vw includes the vertical scrollbar (Windows), which would add a horizontal one. "clip" keeps the stage sticky.
+body:has(.rh-scale) {
+  overflow-x: clip;
+}
+
 .rh-scale {
   // Scroll length: one screen or so per stop
   height: 1250vh;
