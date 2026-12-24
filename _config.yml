@@ -257,7 +257,8 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  # main.css: Sass already compresses it, and this minifier breaks calc(): "a + b" loses the spaces that CSS requires
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/css/main.css"]
 
 # -----------------------------------------------------------------------------
 # Terser
