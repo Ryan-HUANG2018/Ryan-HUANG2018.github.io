@@ -947,6 +947,10 @@ body {
   margin-top: 16px;
 }
 
+.rh-demo-scenes + .rh-demo {
+  margin-top: 40px;
+}
+
 @media (max-width: 900px) {
   .rh-demo {
     grid-template-columns: minmax(0, 1fr);
