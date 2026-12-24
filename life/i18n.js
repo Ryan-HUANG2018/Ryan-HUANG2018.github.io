@@ -47,11 +47,13 @@ window.I18N = (() => {
     "管道变窄时流量不变，所以窄的地方流得更快。": "The same amount of blood has to pass, so it moves faster where the vessel is narrow.", "血管里中间的血流最快，贴着管壁的最慢。": "Blood moves fastest in the middle of a vessel and slowest at the wall.", "成熟的红细胞没有细胞核，平均能活 120 天左右。": "A mature red blood cell has no nucleus and lives for about 120 days.",
     "玩一局": "Play", "沙沙沙……": "Rustle, rustle…", "花瓣雨！": "Petal rain!", "再摇一下试试？": "Shake it again?", "咦，掉下来一张明信片！": "Oh, a postcard fell out!", "收工！": "Done!", 
     // 做饭
-    "周末菜单": "The weekend menu", "周末常做的三道菜。点一道，我去做。": "Three things I often cook at the weekend. Pick one and I'll make it.", "点这道菜": "Order this", "去小院做这道菜": "Cook this in the yard",
+    "周末菜单": "The weekend menu", "周末常做的几道菜。点一道，我去做。": "A few things I often cook at the weekend. Pick one and I'll make it.", "点这道菜": "Order this", "去小院做这道菜": "Cook this in the yard",
     "烤羊肉串": "Lamb skewers", "炭火小圆炉，一次烤一整圈。": "A small round charcoal grill, filled edge to edge.", "2023 年 8 月，布里斯班": "Brisbane, August 2023", "烤羊肉串 · 2023 年 8 月，布里斯班": "Lamb skewers · Brisbane, August 2023",
     "炒粉丝": "Stir-fried glass noodles", "虾仁、鸡蛋、胡萝卜丝，一大盘。": "Prawns, egg and shredded carrot, one big plate.", "海蛎煎": "Oyster omelette", "闽南的家常味道。": "A home-style dish from southern Fujian.", "2023 年 12 月，泉州": "Quanzhou, December 2023", "海蛎煎 · 2023 年 12 月，泉州": "Oyster omelette · Quanzhou, December 2023",
     "好嘞，马上做！": "Coming right up!", "别急，一道一道来。": "One dish at a time!", "等一下，正在做菜。": "Hang on, I'm cooking.", "先串肉。": "Skewer the meat first.", "撒点孜然。": "A bit of cumin.", "先泡粉丝。": "Soak the noodles first.", "大火快炒。": "High heat, quick toss.", "下海蛎。": "In go the oysters.", "等它煎到焦黄。": "Wait until it browns.",
-    "菜齐了，开饭！": "That's everything. Let's eat!", "再来一份！": "Another round!", "上菜！点一下看照片。": "It's ready! Click it to see the photo.",
+    "清蒸 barramundi": "Steamed barramundi", "葱花、姜丝，淋上豉油。": "Spring onion, ginger and a pour of soy sauce.", "玉米排骨汤": "Corn and pork rib soup", "玉米和排骨，小火慢慢炖。": "Corn and pork ribs, simmered slowly.", "烤鸡翅": "Roast chicken wings", "一烤就是满满一大盘。": "Always a full tray at a time.", "2023 年 11 月，布里斯班": "Brisbane, November 2023", "烤鸡翅 · 2023 年 11 月，布里斯班": "Roast chicken wings · Brisbane, November 2023",
+    "葱姜铺好。": "Ginger and spring onion on top.", "水开了，上锅蒸。": "Water's boiling. Into the steamer.", "排骨先焯水。": "Blanch the ribs first.", "小火慢慢炖。": "Low heat, no rush.", "先腌入味。": "Let them marinate first.", "烤到两面焦香。": "Roast until both sides brown.",
+    "菜齐了，开饭！": "That's everything. Let's eat!", "再来一份！": "Another round!", "坐下一起吃吧。": "Sit down and dig in.", "还没上菜，去灶台点一道。": "Nothing on the table yet. Order something at the stove.", "上菜！点一下看照片。": "It's ready! Click it to see the photo.",
     // 加载
     "正在布置房间…": "Setting up the yard…", "正在布置小院…": "Setting up the yard…", "正在请 3D 引擎…": "Loading the 3D engine…", "快好了…": "Almost there…"
   };
