@@ -374,7 +374,7 @@
       if (r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0) continue;
       if (Math.max(r.w, r.h) < 5) {
         // Only from the tanks up: among the smaller items the ring would cover its neighbours
-        if (!speck && i > 5) speck = { i, x: r.x, y: r.y };
+        if (!speck && s.w > 0.1) speck = { i, x: r.x, y: r.y };
         continue;
       }
       if (r.w > 60 * W) continue;

@@ -1,6 +1,7 @@
 # "To scale" page (_pages/scale.md, assets/js/scale.js): simulations with a real physical size, drawn at one common scale.
 # Lengths in metres. x, y: centre of the item (y points down); w, h: its true size; box: the area the view fits.
 # w and h come from the simulation data or from the axes and scale bars of the published figures; `size_note` says which.
+# Exception: the dragonfly was solved without units and is drawn at the wing length of a real one (427 px of the 1920 px video = 27.7 mm).
 # Files are in assets/scale/. A stop without `project` is not a simulation.
 stops:
   - id: arteriole
@@ -75,6 +76,19 @@ stops:
     w: 0.02129
     h: 0.05961
     box: [0.05, 0.064]
+  - id: dragonfly
+    kind: video
+    label: Dragonfly
+    size: 28 mm
+    size_note: forewing length of a real dragonfly (Sympetrum sanguineum, mean of four in Wakeling & Ellington 1997); the simulation itself has no units
+    project: dragonfly
+    text: The vortices shed by four flapping wings in hovering. I solved this case without units, so it is drawn here at the size of a common European dragonfly. The body is only for illustration.
+    video: dragonfly
+    x: 0.005
+    y: -0.073
+    w: 0.0585
+    h: 0.0585
+    box: [0.064, 0.064]
   - id: tank-lab
     kind: video
     label: Lab bioreactor
@@ -141,4 +155,4 @@ stops:
     box: [39500, 39500]
 
 # Solved in dimensionless form: no single size, so they are listed under the zoom instead.
-sizeless: [capsule-constriction, collapsible-re, collapsible-tube-3d, passively-flapping-wings, dragonfly, fish-swimming, naca0012]
+sizeless: [capsule-constriction, collapsible-re, collapsible-tube-3d, passively-flapping-wings, fish-swimming, naca0012]
