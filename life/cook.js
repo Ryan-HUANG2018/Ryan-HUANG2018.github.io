@@ -1,4 +1,4 @@
-/* 周末菜单：点菜以后小人去灶台做，再端到餐桌上。六道菜的模型都由代码生成。
+/* 周末菜单：点菜以后小人去灶台做，再端到餐桌上。菜的模型由代码生成，玉米排骨汤里的料是例外（见 soup）。
    菜名、说明和照片在 index.html 的 site-content 里（type: "menu"），每道菜的 dish 对应下面 DISH 里的模型。 */
 window.COOK = (() => {
   const STOVE = [-2.75, -3.7], R = Math.random, r2 = (a, b) => a + R() * (b - a);
@@ -59,16 +59,16 @@ window.COOK = (() => {
       for (let i = 0; i < 12; i++) { const a = R() * 6.283, d = r2(0.86, 1); f.add(L.at(L.rb(0.03, 0.012, 0.02, sca[i % 2], 0.005, 2), Math.cos(a) * 0.46 * d, 0.08, Math.sin(a) * 0.3 * d, 0, R() * 6, 0)); }
       f.rotation.y = 0.1; g.add(f); g.scale.setScalar(1.05); return g;
     },
-    // 玉米排骨汤：砂锅
+    // 玉米排骨汤：砂锅由代码生成；露出汤面的玉米、排骨和葱花是 Blender 里做好的网格（soup.bin，自带颜色），汤面是同一场景的俯视渲染图（soup-top.jpg）
     soup() {
-      const g = L.grp(), cl = L.std({ color: "#6B4630", roughness: 0.5, bumpMap: L.noise(), bumpScale: 0.015 }), rim = L.std({ color: "#E9DCC3", roughness: 0.3 });
-      g.add(L.lathe(L.soft([[0, 0.02], [0.34, 0.02], [0.47, 0.12], [0.53, 0.3], [0.54, 0.4]]), cl, 56), L.lathe([[0.54, 0.4], [0.535, 0.42], [0.5, 0.42], [0.485, 0.3], [0.4, 0.1]], rim, 56)); [-1, 1].forEach(s => g.add(L.tube([[s * 0.52, 0.33, -0.12], [s * 0.64, 0.36, -0.09], [s * 0.67, 0.365, 0], [s * 0.64, 0.36, 0.09], [s * 0.52, 0.33, 0.12]], 0.032, cl, false, 20)));
-      const br = L.cv(256, 256, (x, w, h) => { x.fillStyle = "#C2933A"; x.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { const a = R() * w, b = R() * h, s = r2(3, 12); x.fillStyle = "rgba(240,200,96,.5)"; x.strokeStyle = "rgba(150,100,30,.45)"; x.beginPath(); x.arc(a, b, s, 0, 6.3); x.fill(); x.stroke(); } }); g.add(L.at(L.mesh(new T.CircleGeometry(0.496, 48), L.std({ map: br, roughness: 0.06 }, 1.5), false), 0, 0.345, 0, -Math.PI / 2, 0, 0));
-      const kt = L.cv(256, 128, (x, w, h) => { x.fillStyle = "#D79A1E"; x.fillRect(0, 0, w, h); for (let i = 0; i < 16; i++) for (let j = 0; j < 6; j++) { const q = x.createRadialGradient(i * 16 + 7, j * 21 + 9, 1, i * 16 + 8, j * 21 + 10, 11); q.addColorStop(0, "#FFE680"); q.addColorStop(0.7, "#F5BE35"); q.addColorStop(1, "rgba(200,130,20,0)"); x.fillStyle = q; x.fillRect(i * 16, j * 21, 16, 21); } }), kn = L.std({ map: kt, bumpMap: kt, bumpScale: 0.03, roughness: 0.32 }), en = L.std({ map: L.cv(128, 128, (x, w) => { x.fillStyle = "#F3C23C"; x.fillRect(0, 0, w, w); for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283; x.fillStyle = "#FFDE70"; x.beginPath(); x.ellipse(64 + Math.cos(a) * 50, 64 + Math.sin(a) * 50, 13, 8, a, 0, 6.3); x.fill(); } x.fillStyle = "#F4E8C4"; x.beginPath(); x.arc(64, 64, 33, 0, 6.3); x.fill(); x.fillStyle = "#E3D09C"; x.beginPath(); x.arc(64, 64, 15, 0, 6.3); x.fill(); }), roughness: 0.4 });
-      const corn = (x, z, rx, ry, rz, y = 0.385) => { const c = L.mesh(new T.CylinderGeometry(0.118, 0.118, 0.17, 36), [kn, en, en]); g.add(L.at(c, x, y, z, rx, ry, rz)); }; corn(-0.22, 0.2, 0.25, 0, 0.2); corn(0.1, 0.3, 1.35, 0.5, 0.2); corn(0.3, 0.02, -0.2, 0.6, -0.25); corn(-0.32, -0.12, 1.3, -0.7, 0.3); corn(0.08, -0.3, 0.2, 0.2, 0.3);
-      const mt = ["#8E5C42", "#9C694E", "#7C4C36"].map(c => L.std({ color: c, roughness: 0.5, bumpMap: L.noise(), bumpScale: 0.03 })), bn = L.std({ color: "#EFE4CD", roughness: 0.45 });
-      [[-0.02, 0.02, 0.3], [0.2, -0.17, 1.2], [-0.13, -0.17, -0.5], [0.24, 0.2, -0.8], [-0.06, 0.18, 1.9]].forEach(([x, z, r], i) => { const k = L.grp(L.at(L.rb(0.3, 0.1, 0.13, mt[i % 3], 0.05, 4), 0, 0, 0), L.at(L.rb(0.2, 0.06, 0.12, mt[(i + 1) % 3], 0.03, 3), 0.02, 0.05, 0.01, 0, 0.2, 0), L.at(L.cyl(0.03, 0.034, 0.39, bn, 14), 0, -0.005, 0, 0, 0, Math.PI / 2)); [-1, 1].forEach(s => k.add(L.at(L.ell(0.036, bn, 0.6, 1, 1.05, 12), s * 0.195, -0.005, 0))); g.add(L.at(k, x, 0.405 + (i % 2) * 0.02, z, r2(-0.15, 0.15), r, r2(-0.12, 0.12))); });
-      const sc = [L.paint("#4F9A35", 0.45), L.paint("#93C75A", 0.45)]; for (let i = 0; i < 26; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * 0.44, q = L.mesh(new T.TorusGeometry(0.016, 0.006, 6, 12), sc[i % 2]); g.add(L.at(q, Math.cos(a) * d, 0.355, Math.sin(a) * d, Math.PI / 2 + r2(-0.2, 0.2), 0, 0)); }
+      const g = L.grp(), k = 0.53, sc = p => p.map(([r, y]) => [r * k, y * k]), cl = L.std({ color: "#3B2A22", roughness: 0.4, bumpMap: L.noise(), bumpScale: 0.01 }), gl = L.std({ color: "#EAE1CF", roughness: 0.14 }, 1.3);
+      g.add(L.lathe(L.soft(sc([[0, 0], [0.62, 0], [0.7, 0.05], [0.84, 0.16], [0.95, 0.33], [1, 0.52], [1.02, 0.72], [1.035, 0.78]])), cl, 64), L.lathe(L.soft(sc([[1.035, 0.78], [1.03, 0.805], [1, 0.815], [0.965, 0.8], [0.95, 0.76], [0.94, 0.7], [0.93, 0.6]])), gl, 64));
+      [-1, 1].forEach(s => g.add(L.tube([[0.93, -0.24, 0.56], [1.1, -0.22, 0.6], [1.25, -0.12, 0.63], [1.27, 0, 0.635], [1.25, 0.12, 0.63], [1.1, 0.22, 0.6], [0.93, 0.24, 0.56]].map(([x, z, y]) => [s * x * k, y * k, z * k]), 0.055 * k, cl, false, 28)));
+      const tx = new T.TextureLoader().load("soup-top.jpg"); tx.encoding = T.sRGBEncoding; tx.anisotropy = 8; g.add(L.at(L.mesh(new T.CircleGeometry(0.945 * k, 56), L.std({ map: tx, roughness: 0.07 }, 1.2), false), 0, 0.645 * k, 0, -Math.PI / 2, 0, 0));
+      fetch("soup.bin").then(r => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then(b => {
+        const [n, m] = new Uint32Array(b, 0, 2), geo = new T.BufferGeometry(), c = new Uint8Array(b, 8 + n * 6 + m * 2, n * 3), lin = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) lin[i] = Math.pow(c[i] / 255, 2.2);
+        geo.setAttribute("position", new T.BufferAttribute(Float32Array.from(new Int16Array(b, 8, n * 3), v => (v / 16000) * k), 3)); geo.setAttribute("color", new T.BufferAttribute(lin, 3)); geo.setIndex(new T.BufferAttribute(new Uint16Array(b, 8 + n * 6, m), 1)); geo.computeVertexNormals(); g.add(L.mesh(geo, L.std({ vertexColors: true, roughness: 0.32 }, 1.2)));
+      }).catch(e => console.warn("soup.bin", e));
       return g;
     },
     // 烤鸡翅：一盘鸡中翅，皮烤得焦黄
@@ -98,11 +98,11 @@ window.COOK = (() => {
 
   function order(id) {
     if (!canCook() || !DISH[id]) return false; if (busy) { C.say("别急，一道一道来。", 2000); return false; }
-    busy = true; C.say("好嘞，马上做！", 1800);
-    C.walk(STOVE[0], STOVE[1], () => { job = { id, t: 0, n: 0 }; src = [-2.85, 2.55, -4.9]; }, Math.PI); return true;
+    busy = true; C.say("好嘞，马上做！", 1800); const d = DISH[id](); // 先做好模型，汤的素材可以边做边下载
+    C.walk(STOVE[0], STOVE[1], () => { job = { id, d, t: 0, n: 0 }; src = [-2.85, 2.55, -4.9]; }, Math.PI); return true;
   }
-  function pickUp(id) {
-    const d = DISH[id](), u = C.av.userData, p = new T.Vector3(); u.arms[0].getWorldPosition(p); C.av.worldToLocal(p); const g = L.grp(d); g.scale.setScalar(1 / C.av.scale.x); g.position.set(0, p.y - 0.17, 0.66); C.av.add(g); carry = { id, g };
+  function pickUp(id, d) {
+    const u = C.av.userData, p = new T.Vector3(); u.arms[0].getWorldPosition(p); C.av.worldToLocal(p); const g = L.grp(d); g.scale.setScalar(1 / C.av.scale.x); g.position.set(0, p.y - 0.17, 0.66); C.av.add(g); carry = { id, g };
     C.walk(slot(id)[0], tb.stand, () => putDown(), 0);
   }
   function putDown() {
@@ -115,7 +115,7 @@ window.COOK = (() => {
   function step(dt, t) {
     const u = C.av.userData;
     const own = !!job;
-    if (job) { const a = Math.PI - C.av.rotation.y; C.av.rotation.y += Math.atan2(Math.sin(a), Math.cos(a)) * Math.min(1, dt * 11); job.t += dt; smoke = Math.min(1, smoke + dt * 2); u.arms[0].rotation.x = -0.95 + Math.sin(t * 7) * 0.1; u.arms[1].rotation.x = -1.05 + Math.cos(t * 7) * 0.22; u.arms[0].rotation.z = -0.1; u.arms[1].rotation.z = 0.1 + Math.sin(t * 7) * 0.22; if (job.n < 2 && job.t > job.n * 2 + 0.2) C.say(LINES[job.id][job.n++], 1700); if (job.t > 4.2) { const id = job.id; job = null; pickUp(id); } } else smoke = Math.max(0, smoke - dt);
+    if (job) { const a = Math.PI - C.av.rotation.y; C.av.rotation.y += Math.atan2(Math.sin(a), Math.cos(a)) * Math.min(1, dt * 11); job.t += dt; smoke = Math.min(1, smoke + dt * 2); u.arms[0].rotation.x = -0.95 + Math.sin(t * 7) * 0.1; u.arms[1].rotation.x = -1.05 + Math.cos(t * 7) * 0.22; u.arms[0].rotation.z = -0.1; u.arms[1].rotation.z = 0.1 + Math.sin(t * 7) * 0.22; if (job.n < 2 && job.t > job.n * 2 + 0.2) C.say(LINES[job.id][job.n++], 1700); if (job.t > 4.2) { const { id, d } = job; job = null; pickUp(id, d); } } else smoke = Math.max(0, smoke - dt);
     if (carry) { u.arms.forEach((a, i) => { a.rotation.x = -1.3; a.rotation.z = i ? -0.12 : 0.12; }); }
     // 灶台上的热气；烤炉和汤上桌后也留一点
     const gk = served.skewers, sk = served.soup;
