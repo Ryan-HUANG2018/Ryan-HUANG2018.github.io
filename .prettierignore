@@ -18,5 +18,7 @@ assets/html/retinal-network/network.json
 assets/html/circle-of-willis/flows.json
 assets/html/inlet-waveforms/data.json
 assets/html/communicating-arteries/*.json
+# Data of the "to scale" page (minified on purpose)
+assets/scale/*.json
 # Weekend yard page: third-party template, generated output
 life/
