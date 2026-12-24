@@ -21,3 +21,22 @@
       alt: Plumes of warm and cold fluid between a hot floor and a cold ceiling
       title: Rising heat
       note: paint hot or cold
+- title: Vasoviq
+  url: https://ryan-huang2018.github.io/vasoviq/
+  kicker: RUNS IN YOUR BROWSER · ENGLISH / 中文
+  blurb: Follow a coronary blood-flow analysis in seven steps, from a computer-generated CT to a report. The page shows the vessels and diameters a program found in that CT, and lets you change the aortic pressure and the outlet resistances. The flow is a quick one-dimensional estimate. Prototype. For research use only; not for diagnosis.
+  img: assets/img/outreach/vasoviq/result.jpg
+  alt: Vasoviq result page with both coronary trees coloured by pressure, a table of vessels, the curved CT image and curves along one vessel
+  scenes:
+    - src: assets/img/outreach/vasoviq/ct.jpg
+      alt: Three crossing slices of a computer-generated heart CT beside the same slices as flat images
+      title: A computer-generated CT
+      note: no patient data
+    - src: assets/img/outreach/vasoviq/vessels.jpg
+      alt: Aorta and both coronary trees in three dimensions beside a CT image that follows one vessel
+      title: Vessels found in it
+      note: compared with the known shape
+    - src: assets/img/outreach/vasoviq/shear.jpg
+      alt: Both coronary trees coloured by wall shear stress beside a CT image that follows one vessel
+      title: Wall shear stress
+      note: one-dimensional estimate
