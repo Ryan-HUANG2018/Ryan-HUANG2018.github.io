@@ -8,7 +8,7 @@ window.I18N = (() => {
     "下班以后，<mark>认真</mark>生活。": "Off the clock, <mark>all in</mark> on life.",
     "工作日算血流，周末做饭、举铁、折腾房子。点一点院子里的东西，看看工作以外的我。": "On weekdays I simulate blood flow. On weekends I cook, lift weights and fix up the house. Click things in the yard to see the rest of me.",
     "看看照片 →": "See photos →", "先认识我": "Meet me first", "欢迎来玩～": "Welcome!",
-    "↖ 点点房间里的东西": "↖ Click the things in the yard", "↖ 点点院子里的东西": "↖ Click the things in the yard", "点一点上面的卡片": "Tap a card above",
+    "↖ 点点房间里的东西": "↖ Click the things in the yard", "↖ 点点院子里的东西，点地板可以走走": "↖ Click the things in the yard, or the floor to walk", "点一点上面的卡片": "Tap a card above",
     "布里斯班周末小院": "A weekend backyard in Brisbane", "切换白天/夜晚": "Switch day / night",
     // 栏目
     "关于": "About", "照片": "Photos", "足迹": "Travels", "工作日的我": "Weekdays", "联系": "Contact",
@@ -36,10 +36,16 @@ window.I18N = (() => {
     // 书房（study.js 会把上面这些句子里的"院子"换成"书房"）
     "hi，我是 Ryan，欢迎来我的暖光书房 ↘": "hi, I'm Ryan. Come on in ↘",
     "工作日算血流，周末做饭、举铁、折腾房子。点一点书房里的东西，看看工作以外的我。": "On weekdays I simulate blood flow. On weekends I cook, lift weights and fix up the house. Click things in the study to see the rest of me.",
-    "↖ 点点书房里的东西": "↖ Click the things in the study", "暖光书房": "A candlelit study",
+    "↖ 点点书房里的东西，点地板可以走走": "↖ Click the things in the study, or the floor to walk", "暖光书房": "A candlelit study",
     "住在布里斯班。工作日做流体计算，这个书房放工作以外的事。": "I live in Brisbane. On weekdays I do computational fluid dynamics; this study is for everything else.",
     "你好！\n谢谢来书房里坐坐。\n想聊做饭、旅行或者别的，都可以找我。": "Hi!\nThanks for stopping by the study.\nHappy to chat about cooking, travel or anything else.",
     "去小院": "Yard", "去书房": "Study", "切换到周末小院": "Go to the weekend yard", "切换到暖光书房": "Go to the study", "正在点蜡烛…": "Lighting the candles…",
+    // 小游戏和互动
+    "红细胞快跑": "Red Cell Run", "声音：关": "Sound: off", "声音：开": "Sound: on", "关闭游戏": "Close the game", "你是一颗红细胞，顺着血流往前跑。": "You are a red blood cell, carried along by the flow.",
+    "收集蓝色的氧气，躲开黄色斑块和带刺的血小板团。待在血管中间流得更快，窄的地方会突然加速。": "Collect the blue oxygen. Avoid the yellow plaque and the spiky platelet clumps. The middle of the vessel is faster, and narrow spots speed you up.",
+    "手指或鼠标上下移动，也可以用 ↑ ↓ 键。": "Move your finger or mouse up and down, or use the ↑ ↓ keys.", "开始": "Start", "得分": "Score", "流速": "Flow", "新纪录！": "New best!", "最高分": "Best", "再来一局": "Play again",
+    "管道变窄时流量不变，所以窄的地方流得更快。": "The same amount of blood has to pass, so it moves faster where the vessel is narrow.", "血管里中间的血流最快，贴着管壁的最慢。": "Blood moves fastest in the middle of a vessel and slowest at the wall.", "成熟的红细胞没有细胞核，平均能活 120 天左右。": "A mature red blood cell has no nucleus and lives for about 120 days.",
+    "玩一局": "Play", "沙沙沙……": "Rustle, rustle…", "花瓣雨！": "Petal rain!", "再摇一下试试？": "Shake it again?", "咦，掉下来一张明信片！": "Oh, a postcard fell out!", "收工！": "Done!", "锅里咕嘟咕嘟的。": "The pot is bubbling.", "闻起来不错。": "Smells good.", "先切番茄。": "Tomatoes first.",
     // 加载
     "正在布置房间…": "Setting up the yard…", "正在布置小院…": "Setting up the yard…", "正在请 3D 引擎…": "Loading the 3D engine…", "快好了…": "Almost there…"
   };
