@@ -346,6 +346,21 @@ body.flat #gl,body.flat #labels{display:none}
 .hike svg{width:100%;height:130px;display:block}
 .hike .walker{transition:offset-distance 3s ease-in-out}
 
+/* menu */
+.mn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mn section{display:flex;flex-direction:column;gap:8px;padding:12px 12px 18px;border-radius:6px;background:#fff;box-shadow:0 10px 26px rgba(28,35,66,.12);animation:hbin .55s cubic-bezier(.2,.9,.3,1) backwards;min-width:0}
+.mn .ph{border:0;padding:0;background:none;cursor:zoom-in;border-radius:3px;overflow:hidden;aspect-ratio:1}
+.mn .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.mn .ph:hover img{transform:scale(1.04)}
+.mn h4{margin:6px 4px 0;font-family:var(--f-cn-display);font-weight:900;font-size:22px;color:#1C2342}
+.mn h4 small{display:block;font-family:var(--f-hand);color:var(--accent);font-size:18px;font-weight:700}
+html.en .mn h4 small{display:none}
+.mn p{margin:0 4px;font-size:14px;line-height:1.65;color:#3b4262}
+.mn .wh{font-size:12.5px;opacity:.72}
+.mn .od{margin:auto 4px 0;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 14px var(--f-body);padding:11px 16px;cursor:pointer}
+.mn .od:hover{background:var(--accent)}
+@media (max-width:760px){.mn{grid-template-columns:1fr}.mn .ph{aspect-ratio:4/3}}
+
 /* travel */
 .tvmap{position:relative;border-radius:16px;overflow:hidden;background:#1C2342;aspect-ratio:16/10}
 .tvmap svg{width:100%;height:100%;display:block}
@@ -608,7 +623,11 @@ window.SITE = {
         "z": -4.9
       },
       {
+        "key": "stove",
         "kind": "counter",
+        "for": [
+          "menu"
+        ],
         "x": -1.7,
         "z": -4.9,
         "w": 3.8,
@@ -1306,6 +1325,44 @@ window.SITE = {
       }
     },
     {
+      "id": "cook",
+      "type": "menu",
+      "label": "做饭",
+      "en": "cooking",
+      "object": "stove",
+      "title": "周末菜单",
+      "subtitle": "What's cooking.",
+      "data": {
+        "intro": "周末常做的三道菜。点一道，我去做。",
+        "items": [
+          {
+            "dish": "skewers",
+            "t": "烤羊肉串",
+            "en": "lamb skewers",
+            "d": "炭火小圆炉，一次烤一整圈。",
+            "when": "2023 年 8 月，布里斯班",
+            "photo": "../assets/img/life/lamb-skewers-2023.jpg"
+          },
+          {
+            "dish": "noodles",
+            "t": "炒粉丝",
+            "en": "glass noodles",
+            "d": "虾仁、鸡蛋、胡萝卜丝，一大盘。",
+            "when": "",
+            "photo": "../assets/img/life/glass-noodles.jpg"
+          },
+          {
+            "dish": "oyster",
+            "t": "海蛎煎",
+            "en": "oyster omelette",
+            "d": "闽南的家常味道。",
+            "when": "2023 年 12 月，泉州",
+            "photo": "../assets/img/life/oyster-omelette-2023.jpg"
+          }
+        ]
+      }
+    },
+    {
       "id": "work",
       "type": "custom",
       "label": "工作日的我",
@@ -1390,6 +1447,7 @@ window.SITE = {
 <script src="study.js"></script>
 <script src="i18n.js"></script>
 <script src="arcade.js"></script>
+<script src="cook.js"></script>
 <script src="play.js"></script>
 <script>
 "use strict";
@@ -1411,7 +1469,7 @@ const pad2 = n => String(n).padStart(2, "0");
 const pick = a => a[Math.floor(Math.random() * a.length)];
 let toastT; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 
-const TYPE_DEFAULT = { about: ["关于", "about"], journey: ["经历", "experience"], works: ["作品", "works"], products: ["产品", "projects"], articles: ["文章", "writing"], hobbies: ["爱好", "hobbies"], travel: ["足迹", "travels"], contact: ["联系", "say hi"], chat: ["和我聊聊", "chat"], custom: ["更多", "more"] };
+const TYPE_DEFAULT = { about: ["关于", "about"], journey: ["经历", "experience"], works: ["作品", "works"], products: ["产品", "projects"], articles: ["文章", "writing"], hobbies: ["爱好", "hobbies"], travel: ["足迹", "travels"], menu: ["做饭", "cooking"], contact: ["联系", "say hi"], chat: ["和我聊聊", "chat"], custom: ["更多", "more"] };
 const MODS = (SITE.modules || []).filter(m => m && m.type && TYPE_DEFAULT[m.type]).map((m, i) => Object.assign({ id: m.type + (i ? "" : ""), label: TYPE_DEFAULT[m.type][0], en: TYPE_DEFAULT[m.type][1], data: {} }, m));
 MODS.forEach((m, i) => { if (MODS.findIndex(x => x.id === m.id) !== i) m.id = m.id + "-" + i; });
 const MOD = id => MODS.find(m => m.id === id);
@@ -1526,6 +1584,9 @@ const RENDER = {
   articles(m) { const d = m.data || {};
     return head(m) + `<div class="arts">${(d.items || []).map((a, i) => `<button type="button" class="art" data-art="${i}"><span class="no">${pad2(i + 1)}</span><div><div class="meta">${[a.date, a.readTime, (a.tags || []).join(" / ")].filter(Boolean).map(esc).join(" · ")}</div><h4>${esc(a.title)}</h4><p>${esc(a.summary || "")}</p></div><span class="go">阅读 →</span></button>`).join("")}</div>`;
   },
+  menu(m) { const d = m.data || {}, here = window.COOK && window.COOK.canCook();
+    return head(m) + (d.intro ? `<p class="lede">${esc(d.intro)}</p>` : "") + `<div class="mn">${(d.items || []).map((h, i) => `<section style="animation-delay:${i * .07}s"><button type="button" class="ph" data-full="${esc(h.photo)}" data-cap="${esc(h.t + (h.when ? " · " + h.when : ""))}"><img src="${esc(h.photo)}" alt="${esc(h.t)}"></button><h4>${esc(h.t)}<small>${esc(h.en || "")}</small></h4><p>${esc(h.d || "")}</p>${h.when ? `<p class="wh">${esc(h.when)}</p>` : ""}<button type="button" class="od" data-order="${esc(h.dish)}">${here ? "点这道菜" : "去小院做这道菜"}</button></section>`).join("")}</div>`;
+  },
   hobbies(m) { const d = m.data || {};
     return head(m) + `<div class="hb">${(d.items || []).map((h, i) => `<section class="${h.wide ? "wide" : ""}${h.dark ? " dark" : ""}" style="--hbg:${esc(h.c || "#fff")}" data-h="${i}"><div class="hbh"><span class="ic">${icon(h.i)}</span><h4>${esc(h.t)}<small>${esc(h.en || "")}</small></h4></div><p>${esc(h.d || "")}</p><div class="wg" data-w="${esc(h.widget || "none")}"></div>${h.go && MOD(h.go) ? `<button type="button" class="go" data-go="${esc(h.go)}">去看看 ${esc(MOD(h.go).label)} →</button>` : ""}</section>`).join("")}</div>`;
   },
@@ -1551,6 +1612,9 @@ const RENDER = {
 
 /* ---------- 交互初始化 ---------- */
 const INIT = {
+  menu(m, root) { root.querySelectorAll("[data-full]").forEach(b => b.addEventListener("click", () => lightbox(b.dataset.full, b.dataset.cap || "")));
+    root.querySelectorAll("[data-order]").forEach(b => b.addEventListener("click", () => { if (window.COOK && window.COOK.canCook()) { goTo("home"); setTimeout(() => window.COOK.order(b.dataset.order), 500); return; }
+      const u = new URL(location.href); u.searchParams.set("room", "yard"); u.searchParams.set("order", b.dataset.order); u.searchParams.delete("open"); location.replace(u); })); },
   journey(m, root) {
     root.querySelectorAll(".case").forEach(b => b.addEventListener("click", () => { const a = b.dataset.art; if (a !== "") openArticle(+a, m.id); }));
     const sp = root.querySelector("#spread"); if (!sp) return;
