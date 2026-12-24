@@ -373,7 +373,8 @@
       const r = rectOf(s);
       if (r.x > W || r.y > H || r.x + r.w < 0 || r.y + r.h < 0) continue;
       if (Math.max(r.w, r.h) < 5) {
-        if (!speck) speck = { i, x: r.x, y: r.y };
+        // Only from the tanks up: among the smaller items the ring would cover its neighbours
+        if (!speck && i > 5) speck = { i, x: r.x, y: r.y };
         continue;
       }
       if (r.w > 60 * W) continue;
@@ -418,7 +419,7 @@
       ctx.arc(speck.x, speck.y, 1.6, 0, 7);
       ctx.fillStyle = accent;
       ctx.fill();
-      if (speck.x > area.x + 30 && speck.x < W - 10) label(`${nameOf(stops[speck.i])}${speck.i > 1 ? " and smaller" : ""}`, speck.x, speck.y - 18);
+      if (speck.x > area.x + 30 && speck.x < W - 10) label(`${nameOf(stops[speck.i])} and smaller`, speck.x, speck.y - 18);
     }
   };
 
