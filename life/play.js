@@ -43,11 +43,11 @@ window.PLAY = (() => {
     if (screen) { hit("arcade", screen.x, 1.8, screen.z, 1.7, 3.8, 1.8, play); tag = document.createElement("button"); tag.type = "button"; tag.className = "tag"; tag.innerHTML = '<span class="txt">玩一局<small>play</small></span>'; tag.addEventListener("click", () => wait() || play()); document.querySelector("#labels").appendChild(tag); }
     addEventListener("keydown", e => { if (/^Arrow/.test(e.key) || /^[wasd]$/i.test(e.key)) { if (e.ctrlKey || e.metaKey || e.altKey || busy() || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return; keys.add(e.key.toLowerCase()); e.preventDefault(); } }); addEventListener("keyup", e => keys.delete(e.key.toLowerCase())); addEventListener("blur", () => keys.clear());
     if (/[?&]open=game\b/.test(location.search) && screen) setTimeout(() => window.ARCADE.open(), 600);
-    window.COOK.init({ T, root: c.root, av, say: c.say, lightbox: c.lightbox, walk, hit, solid }); inited = true; }
+    window.COOK.init({ T, root: c.root, av, say: c.say, lightbox: c.lightbox, walk, hit, props: c.props }); inited = true; }
   const busy = () => C.panel() || (window.ARCADE && window.ARCADE.on) || document.querySelector("#lightbox.on, #editor.on");
   /* 点到了树、哑铃这些；返回 true 表示已处理 */
   const wait = () => { if (!window.COOK.busy) return false; C.say("等一下，正在做菜。", 1600); return true; };
-  function click(id) { if (!inited || !custom[id]) return false; if (/tree|dish/.test(id) || !wait()) custom[id](); return true; }
+  function click(id) { if (!inited || !custom[id]) return false; if (/tree|di[sn]/.test(id) || !wait()) custom[id](); return true; }
   function floor(ray) { if (!inited || wait()) return; const o = ray.ray.origin, d = ray.ray.direction; if (d.y >= 0) return; const k = -o.y / d.y, x = o.x + d.x * k, z = o.z + d.z * k; if (Math.abs(x) < 6.1 && z < 6.1 && z > -5.9) walk(x, z); }
 
   /* 每帧调用；返回 true 表示朝向由这里控制 */
