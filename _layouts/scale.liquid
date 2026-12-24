@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{% comment %} "To scale" page: a scroll-driven zoom through the simulations. Data: _data/scale.yml. Behaviour: assets/js/scale.js. {% endcomment %}
+{% assign stops = site.data.scale.stops %}
+<header class="rh-scale-head">
+  <h1>{{ page.title }}</h1>
+  <p>{{ page.description }}</p>
+</header>
+
+<section id="scale-zoom" class="rh-scale" data-base="{{ '/assets/scale/' | relative_url }}" aria-label="Zoom through the simulations" hidden>
+  <div class="rh-scale-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="rh-scale-card rh-glass">
+      <div class="rh-mono rh-scale-size"></div>
+      <h2 class="rh-scale-name"></h2>
+      <p class="rh-mono rh-scale-note"></p>
+      <p class="rh-scale-text"></p>
+      <a class="rh-mono rh-scale-link">see the simulation →</a>
+    </div>
+    <div class="rh-scale-bar rh-mono" aria-hidden="true"><i></i><span></span></div>
+    <div class="rh-scale-controls">
+      <button type="button" class="rh-scale-btn" data-step="-1" aria-label="Previous, smaller">−</button>
+      <nav class="rh-scale-axis" aria-label="Sizes">
+        {% for s in stops %}
+          <button
+            type="button"
+            data-stop="{{ forloop.index0 }}"
+            aria-label="{{ s.label }}, {{ s.size }}"
+            title="{{ s.label }} · {{ s.size }}"
+          ></button>
+        {% endfor %}
+        <b aria-hidden="true"></b>
+      </nav>
+      <button type="button" class="rh-scale-btn" data-step="1" aria-label="Next, larger">+</button>
+      <button type="button" class="rh-scale-btn rh-scale-play" aria-pressed="false">▶ tour</button>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="scale-data">
+  {{ stops | jsonify | replace: '</', '<\/' }}
+</script>
+
+<section class="rh-section" id="scale-list">
+  <div class="rh-section-head">
+    {% include section_title.liquid title='The sizes' sub='Where each length comes from.' %}
+  </div>
+  <ol class="rh-scale-list rh-glass">
+    {% for s in stops %}
+      {% if s.project %}
+        <li>
+          <span class="rh-mono">{{ s.size }}</span>
+          <a href="{{ '/projects/' | append: s.project | append: '/' | relative_url }}">{{ s.label }}</a>
+          <span class="rh-scale-src">{{ s.size_note }}</span>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="rh-section rh-section-last">
+  <div class="rh-section-head">
+    {% include section_title.liquid title='No fixed size' sub='These are solved without units. A result holds for any size with the same Reynolds number and other dimensionless numbers, so they have no single place on the ruler.' %}
+  </div>
+  <div class="rh-grid rh-scale-sizeless">
+    {% for name in site.data.scale.sizeless %}
+      {% assign url = '/projects/' | append: name | append: '/' %}
+      {% assign sim = site.projects | where: 'url', url | first %}
+      {% if sim %}
+        <a class="rh-card" href="{{ sim.url | relative_url }}">
+          <div class="rh-card-media">{% include sim_media.liquid src=sim.thumbnail poster=sim.thumbnail_poster hover=true %}</div>
+          <div class="rh-card-body">
+            <h3 class="rh-card-title">{{ sim.title }}</h3>
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+<script defer src="{{ '/assets/js/scale.js' | relative_url | bust_file_cache }}"></script>

@@ -1,0 +1,23 @@
+{% comment %} Homepage teaser for the "to scale" page: simulations placed on a row, smallest to largest (not to scale here). {% endcomment %}
+<a class="rh-card rh-scale-teaser" href="{{ '/scale/' | relative_url }}">
+  <div class="rh-scale-teaser-text">
+    <div class="rh-mono rh-demo-kicker">INTERACTIVE · 19 µm TO 37 km</div>
+    <h3 class="rh-demo-title">My simulations, to scale</h3>
+    <p class="rh-demo-blurb">
+      Start inside an artery of the eye, keep scrolling, and end above a harbour. Every simulation on the way is drawn at its true size.
+    </p>
+    <span class="rh-btn rh-btn-solid">Start zooming</span>
+  </div>
+  <div class="rh-scale-ruler" aria-hidden="true">
+    {% assign teaser = '19 µm|img/retinal-arterial/card.jpg,9.5 mm|img/intracranial-aneurysm/card.jpg,30 cm|scale/tank-lab.jpg,7.3 km|scale/severn.jpg,37 km|scale/darwin.jpg'
+      | split: ','
+    %}
+    {% for t in teaser %}
+      {% assign p = t | split: '|' %}
+      <figure style="--i: {{ forloop.index0 }}">
+        <img src="{{ '/assets/' | append: p[1] | relative_url }}" alt="" loading="lazy">
+        <figcaption class="rh-mono">{{ p[0] }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</a>

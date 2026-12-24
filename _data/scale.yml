@@ -1,0 +1,144 @@
+# "To scale" page (_pages/scale.md, assets/js/scale.js): simulations with a real physical size, drawn at one common scale.
+# Lengths in metres. x, y: centre of the item (y points down); w, h: its true size; box: the area the view fits.
+# w and h come from the simulation data or from the axes and scale bars of the published figures; `size_note` says which.
+# Files are in assets/scale/. A stop without `project` is not a simulation.
+stops:
+  - id: arteriole
+    kind: retina
+    label: Retinal arteriole
+    size: 19 µm
+    size_note: mean diameter of the narrowest of the 82 vessel segments
+    project: retinal-arterial
+    text: The narrowest artery in my retinal network. The moving dots are 8 µm across, about the size of a red blood cell, and travel at the computed speed, slowed 12 times. The model solves the flow of the blood as a whole, not of single cells.
+    x: 0
+    y: 0
+    box: [0.00017, 0.00012]
+  - id: retina
+    kind: retina
+    label: Retinal arterial network
+    size: 12 mm
+    size_note: width of the network, from the simulation data
+    project: retinal-arterial
+    text: All 82 segments of one eye. The arteriole you just left is one of the thin twigs. Brighter vessels carry faster blood, and the flow is slowed 12 times.
+    x: -0.00113
+    y: 0.00384
+    box: [0.0128, 0.0126]
+  - id: artery
+    kind: artery
+    label: Communicating artery of the brain
+    size: 2.5 mm
+    size_note: diameter of the artery; the region shown is about 30 mm tall
+    project: communicating-arteries-3d
+    text: The small detour vessel that keeps the brain supplied when a neck artery is blocked, with the larger arteries it joins. Dots follow the computed streamlines, slowed 150 times.
+    img: artery.webp
+    x: 0.0235
+    y: -0.0015
+    w: 0.026267
+    h: 0.029833
+    box: [0.031, 0.031]
+  - id: cold-plate
+    kind: image
+    label: Liquid cold plate
+    size: 40 mm
+    size_note: width of the plate, 20 channels
+    project: cold-plate-cht
+    text: A cross-section of a water-cooled copper plate, heated from below. Each dark slot is a water channel 1 mm wide. Bright copper is hot, dark water is cool.
+    img: cold-plate.webp
+    x: 0.009
+    y: 0.027
+    w: 0.04
+    h: 0.005
+    box: [0.044, 0.034]
+  - id: diffuser
+    kind: image
+    label: Aircraft fuel diffuser
+    size: 50 mm
+    size_note: tube diameter
+    project: fuel-diffuser
+    text: Fuel speed across a perforated tube, for one of the designs I compared. Kerosene leaves through the holes in the upper half of the wall.
+    img: diffuser.webp
+    x: 0.012
+    y: 0.066
+    w: 0.05
+    h: 0.05
+    box: [0.054, 0.054]
+  - id: aneurysm
+    kind: image
+    label: Brain aneurysm
+    size: 9.5 mm
+    size_note: width of the aneurysm, 2.4 inlet diameters of 3.96 mm; the vessel shown is about 6 cm tall
+    project: intracranial-aneurysm
+    text: The bulge at the top is the aneurysm. Colour is the time-averaged friction of the blood on the vessel wall, highest in yellow.
+    img: aneurysm.webp
+    x: 0.054
+    y: 0
+    w: 0.02129
+    h: 0.05961
+    box: [0.05, 0.064]
+  - id: tank-lab
+    kind: video
+    label: Lab bioreactor
+    size: 30 cm
+    size_note: tank diameter, 21 litres
+    project: stirred-bioreactor
+    text: A stirred tank seen from above. The six-blade impeller throws out bright, fast jets.
+    video: tank-lab
+    round: true
+    x: -0.27
+    y: 0.01
+    w: 0.3
+    h: 0.3
+    box: [0.33, 0.33]
+  - id: tank-large
+    kind: video
+    label: Production bioreactor
+    size: 3 m
+    size_note: tank diameter, 21 cubic metres
+    project: stirred-bioreactor
+    text: The same tank, ten times larger in every direction, seen from the side. The dots are cells, coloured by how much sugar they take up. In the large tank they meet more feast and famine.
+    video: tank-large
+    x: 2.15
+    y: 0
+    w: 3
+    h: 3
+    box: [3.4, 3.4]
+  - id: gap
+    kind: gap
+    label: Nothing here yet
+    size: 105 m
+    size_note: length of a football pitch, for comparison
+    text: Between the 3 m tank and the 7 km river there is no simulation on this ruler yet. The football pitch and the person beside the tank are only here for comparison.
+    x: -62
+    y: 0
+    w: 105
+    h: 68
+    box: [125, 84]
+  - id: severn
+    kind: video
+    label: River Severn flood
+    size: 7.3 km
+    size_note: width of the map, from its scale bar
+    project: severn-flood
+    text: A river spilling over its floodplain near Upton, in a standard test case for flood models. The flood is hypothetical, not a real event.
+    video: severn
+    x: 4300
+    y: 0
+    w: 7302
+    h: 2563
+    box: [7700, 3600]
+  - id: darwin
+    kind: video
+    label: Darwin Harbour
+    size: 37 km
+    size_note: width of the map, measured against a public coastline data set; the whole model covers about 140 × 134 km
+    project: darwin-harbour
+    text: Tides rushing in and out of a harbour in northern Australia, where the water level ranged over 7 m within 12 days. The retinal arteriole you started from is two billion times smaller.
+    video: darwin
+    x: -25500
+    y: 0
+    w: 37300
+    h: 37300
+    box: [39500, 39500]
+
+# Solved in dimensionless form: no single size, so they are listed under the zoom instead.
+sizeless: [capsule-constriction, collapsible-re, collapsible-tube-3d, passively-flapping-wings, dragonfly, fish-swimming, naca0012]
