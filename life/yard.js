@@ -95,9 +95,12 @@ window.YARD = (() => {
     // 灯串：电线 + 灯座 + 灯泡
     const pts = [], bw = paint("#2A2A2A", .6), S = 6; for (let i = 0; i <= S * 8; i++) { const u = i / (S * 8), k = (u * S) % 1; pts.push([-5.9 + u * 11.7, 6.98 - Math.sin(k * Math.PI) * .42, -4.72]); } root.add(tube(pts, .014, bw, false, 260)); for (let i = 1; i < S * 4; i++) { if (i % 4 === 0) continue; const p = pts[i * 2], m = new T.MeshBasicMaterial({ color: "#FFE7B0" }), b = new T.Mesh(new T.SphereGeometry(.068, 14, 10), m); b.scale.y = 1.25; b.position.set(p[0], p[1] - .16, p[2]); root.add(at(cyl(.03, .035, .08, bw, 12), p[0], p[1] - .05, p[2]), b); state.bulbs.push(m); }
     state.warm = [[-3.4, 5.9, -3.6, 1.0], [3.2, 5.9, -3.6, 1.0], [2.2, 5.2, 5.2, .75]].map(([x, y, z, k]) => { const l = new T.PointLight("#FFB866", 0, 16, 1.5); l.position.set(x, y, z); l.userData.k = k; root.add(l); return l; });
-    // 圆形编织地毯
-    const rt = cv(1024, 1024, (x, w, h) => { x.fillStyle = "#8F78B8"; x.fillRect(0, 0, w, h); const c = ["#EFE6D6", "#A78FCB", "#EFE6D6", "#B9A5D8", "#EFE6D6", "#8F78B8"]; for (let r = 506, i = 0; r > 0; r -= 13, i++) { x.fillStyle = c[Math.floor(i / 6.6) % 6]; x.beginPath(); x.arc(512, 512, r, 0, 7); x.fill(); x.strokeStyle = "rgba(50,35,60,.28)"; x.lineWidth = 2.5; x.stroke(); const n = Math.round(r * .42); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + (i % 2) * .06; x.strokeStyle = k % 2 ? "rgba(255,255,255,.22)" : "rgba(40,25,50,.16)"; x.lineWidth = 3; x.beginPath(); x.moveTo(512 + Math.cos(a) * r, 512 + Math.sin(a) * r); x.lineTo(512 + Math.cos(a + .02) * (r - 12), 512 + Math.sin(a + .02) * (r - 12)); x.stroke(); } } });
-    const rug = mesh(new T.CylinderGeometry(2.5, 2.52, .05, 96), [paint("#8F78B8", .95), std({ map: rt, bumpMap: rt, bumpScale: .02, roughness: 1 }, .5), paint("#8F78B8", 1)]); root.add(at(rug, .5, .025, 1.1), at(contact(5.7, 5.7, .4), .5, .008, 1.1));
+    const under = (w, d) => { const m = contact(w, d, .35); m.material.polygonOffset = false; return at(m, .5, .012, 1.1); }; // 只落在地板上，不盖住垫子，不然垫子会发灰
+    // 格子野餐垫
+    {
+      const gt = cv(1200, 960, (x, w, h) => { x.fillStyle = "#FFFDF6"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(226,74,62,.55)"; for (let i = 0; i < w; i += 120) x.fillRect(i, 0, 60, h); for (let j = 0; j < h; j += 120) x.fillRect(0, j, w, 60); }), pr = paint("#FFFDF6", .95, 1.1), g = grp(at(mesh(new T.BoxGeometry(4.6, .04, 3.6), [pr, pr, std({ map: gt, roughness: 1 }, 1.1), pr, pr, pr]), 0, .02, 0));
+      for (let i = 0; i < 46; i++) [-1, 1].forEach(q => g.add(at(rb(.05, .02, .2, pr, .008), -2.25 + i * .1, .014, q * 1.88)));
+      g.rotation.y = -.12; root.add(at(g, .5, 0, 1.1), under(5.4, 4.5)); }
     // 落花
     const P = [], pc = ["#9B7FD6", "#B49BE6", "#8A6CC8"], pg = new T.SphereGeometry(.05, 7, 5); pg.scale(.75, .22, 1.2); for (let i = 0; i < 150; i++) { const a = i % 2; let x = a ? rnd(2.6, 5.9) : rnd(-5.9, -3.6), z = a ? rnd(-5, -1) : rnd(-3, 3.8); if (i % 5 === 0) { x = rnd(-5.8, 5.8); z = rnd(-3, 5.8); } P.push([x, .012, z, rnd(-.2, .2), rnd(6), rnd(-.2, .2), rnd(.7, 1.25), pickc(pc)]); } root.add(inst(pg, std({ color: "#fff", roughness: .7 }, .7), P, false));
   }
