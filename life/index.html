@@ -346,6 +346,57 @@ body.flat #gl,body.flat #labels{display:none}
 .hike svg{width:100%;height:130px;display:block}
 .hike .walker{transition:offset-distance 3s ease-in-out}
 
+/* music */
+.rcw{display:flex;gap:40px;align-items:flex-start}
+.rc{flex:1;min-width:0;display:flex;flex-direction:column;gap:26px}
+.rc section{display:flex;gap:30px;align-items:center;animation:hbin .55s cubic-bezier(.2,.9,.3,1) backwards}
+.rc section>button{position:relative;flex:none;width:176px;height:150px;border:0;padding:0;background:none;cursor:pointer}
+.rc .sl{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:4px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#fff;background:radial-gradient(circle at 74% 26%,rgba(255,255,255,.95) 0 11px,transparent 12px),linear-gradient(200deg,rgba(255,255,255,.34),transparent 52%),linear-gradient(transparent 62%,rgba(0,0,0,.34)),var(--sl);box-shadow:0 10px 24px rgba(28,35,66,.28),inset 2px 0 0 rgba(255,255,255,.25)}
+.rc .sl strong{font-family:var(--f-cn-display);font-weight:900;font-size:27px;line-height:1.1}
+.rc .sl small{font-size:12px;opacity:.85;margin-top:4px}
+.rc .lp,.deck .plate span{border-radius:50%;background:radial-gradient(circle,#111 0 4%,var(--sl,#C9453B) 4.5% 33%,transparent 33.5%),conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.2) 12%,transparent 17% 50%,rgba(255,255,255,.16) 62%,transparent 68%),repeating-radial-gradient(circle,#15161a 0 1.5px,#22242a 2px 3px)}
+.rc .lp{position:absolute;left:28px;top:5px;width:140px;height:140px;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.rc .lp em{font-style:normal;font-size:9px;color:#fff;translate:0 -11px}
+.rc button:hover .lp,.rc .on .lp{transform:translateX(18px)}
+.rc .go .lp em{opacity:0}
+.rc .do{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:999px;background:#fff;color:#1C2342;font-size:12px;font-weight:700}
+.rc .on .do{background:var(--accent);color:#fff}
+.rc h4{margin:0;font-family:var(--f-cn-display);font-weight:900;font-size:26px}
+.rc section>div{min-width:0}
+.rc section p{margin:5px 0 0;font-size:14px;line-height:1.7;color:#3b4262}
+.rc .why{font-family:var(--f-hand-cn);font-size:18px!important}
+.rc section a,.yt a{color:inherit;font-size:13px;opacity:.75}
+.rc section a{display:inline-block;margin-top:8px}
+.deck{position:relative;flex:none;width:460px;height:303px;border-radius:16px;background:repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),linear-gradient(160deg,#9a6840,#6f4526);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 14px 30px rgba(28,35,66,.22)}
+.deck .plate{position:absolute;left:30px;top:28px;width:236px;height:236px;border-radius:50%;background:linear-gradient(140deg,#e9ebee,#8b9097);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.deck .plate span{width:222px;height:222px}
+.deck .arm{position:absolute;left:330px;top:44px;width:9px;height:186px;border-radius:6px;background:linear-gradient(90deg,#fff,#8f959c);transform-origin:50% 12px;rotate:12deg;box-shadow:3px 5px 7px rgba(0,0,0,.3)}
+.deck .arm::before{content:"";position:absolute;left:-17px;top:-10px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#767c84 24% 60%,#3a3e45 62%)}
+.deck .arm::after{content:"";position:absolute;left:-5px;bottom:-14px;width:19px;height:30px;border-radius:4px;background:#23262c}
+.deck p{position:absolute;right:20px;bottom:10px;margin:0;color:#fff;font-family:var(--f-hand-cn);font-size:16px}
+.yt{margin:30px 0 0;font-size:12.5px;color:var(--muted)}
+#jb{position:fixed;z-index:75;display:none;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:372px;padding:8px;border-radius:16px;background:#1d2030;color:#fff;box-shadow:0 18px 44px rgba(10,14,30,.4)}
+#jb.on{display:block}
+body.gaming #jb{display:none}
+#jb header{display:flex;align-items:center;gap:10px;height:36px;padding:0 2px 6px 4px}
+#jb header span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#jb header small{margin-left:8px;opacity:.7;font-size:12px}
+#jb header i{flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0 9%,#E2434F 10% 36%,transparent 37%),conic-gradient(#111,#555 12%,#111 25% 50%,#555 62%,#111 75%)}
+#jb.go header i{animation:jbspin 1.8s linear infinite}
+@keyframes jbspin{to{rotate:360deg}}
+#jb header button{border:0;border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+#jb .vid{height:202px;border-radius:9px;overflow:hidden;background:#000}
+#jb .vid iframe{display:block;width:100%;height:100%;border:0}
+#jb .no{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;font-size:14px}
+#jb .no p{margin:0}
+#jb .no a{color:#1d2030;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;text-decoration:none}
+body.jukebox .hint,body.jukebox .chatfab{display:none}
+body.jukebox .pbody{padding-bottom:300px}
+@media (min-width:1060px) and (min-height:640px){body.jukebox:has(#panel.open .rcw) #jb{right:calc((100vw - min(1080px,100vw - 48px))/2 + 76px);bottom:auto;top:calc(84px + 184px);width:460px}body.jukebox:has(#panel.open .rcw) #jb .vid{height:250px}.pbody:has(.rcw){padding-left:76px;padding-right:76px;padding-bottom:60px!important}.pbody:has(.rcw) .rcw{min-height:320px}.deck{position:fixed;right:76px;top:184px}.rc{margin-right:490px}}
+@media (max-width:1059px),(max-height:639px){.deck{display:none}}
+@media (max-width:760px){#jb{left:8px;right:8px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px))}#jb .vid{height:max(200px,calc((100vw - 32px)*.5625))}body.jukebox .hero{opacity:0;pointer-events:none}.rc section{gap:20px}.rc section>button{width:150px;height:126px}.rc .sl{width:126px;height:126px}.rc .lp{width:116px;height:116px}.rc h4{font-size:22px}}
+@media (prefers-reduced-motion:reduce){#jb.go header i{animation:none}}
+
 /* menu */
 .mn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mn section{display:flex;flex-direction:column;gap:8px;padding:12px 12px 18px;border-radius:6px;background:#fff;box-shadow:0 10px 26px rgba(28,35,66,.12);animation:hbin .55s cubic-bezier(.2,.9,.3,1) backwards;min-width:0}
@@ -722,6 +773,16 @@ window.SITE = {
         "kind": "plant",
         "x": 0.9,
         "z": -5.2
+      },
+      {
+        "key": "record",
+        "kind": "record",
+        "for": [
+          "music"
+        ],
+        "x": -5,
+        "z": -0.95,
+        "rot": 1.5708
       }
     ]
   },
@@ -1376,6 +1437,28 @@ window.SITE = {
       }
     },
     {
+      "id": "music",
+      "type": "music",
+      "label": "音乐",
+      "en": "music",
+      "object": "record",
+      "title": "院子里的唱片机",
+      "subtitle": "On the turntable.",
+      "data": {
+        "intro": "我喜欢的歌，慢慢往里加。",
+        "items": [
+          {
+            "title": "任性",
+            "artist": "五月天",
+            "about": "电视剧《难哄》主题曲",
+            "yt": "d9ktAt-Gg2k",
+            "color": "#2E4A7D",
+            "note": ""
+          }
+        ]
+      }
+    },
+    {
       "id": "work",
       "type": "custom",
       "label": "工作日的我",
@@ -1461,6 +1544,7 @@ window.SITE = {
 <script src="i18n.js"></script>
 <script src="arcade.js"></script>
 <script src="cook.js"></script>
+<script src="music.js"></script>
 <script src="play.js"></script>
 <script>
 "use strict";
@@ -1482,7 +1566,7 @@ const pad2 = n => String(n).padStart(2, "0");
 const pick = a => a[Math.floor(Math.random() * a.length)];
 let toastT; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 
-const TYPE_DEFAULT = { about: ["关于", "about"], journey: ["经历", "experience"], works: ["作品", "works"], products: ["产品", "projects"], articles: ["文章", "writing"], hobbies: ["爱好", "hobbies"], travel: ["足迹", "travels"], menu: ["做饭", "cooking"], contact: ["联系", "say hi"], chat: ["和我聊聊", "chat"], custom: ["更多", "more"] };
+const TYPE_DEFAULT = { music: ["音乐", "music"], about: ["关于", "about"], journey: ["经历", "experience"], works: ["作品", "works"], products: ["产品", "projects"], articles: ["文章", "writing"], hobbies: ["爱好", "hobbies"], travel: ["足迹", "travels"], menu: ["做饭", "cooking"], contact: ["联系", "say hi"], chat: ["和我聊聊", "chat"], custom: ["更多", "more"] };
 const MODS = (SITE.modules || []).filter(m => m && m.type && TYPE_DEFAULT[m.type]).map((m, i) => Object.assign({ id: m.type + (i ? "" : ""), label: TYPE_DEFAULT[m.type][0], en: TYPE_DEFAULT[m.type][1], data: {} }, m));
 MODS.forEach((m, i) => { if (MODS.findIndex(x => x.id === m.id) !== i) m.id = m.id + "-" + i; });
 const MOD = id => MODS.find(m => m.id === id);
@@ -1560,6 +1644,7 @@ const upSlot = (mid, path) => `<button type="button" class="imgmiss up" data-up=
 const cover = (bg, glyph, dark) => `<div style="position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 60%),${esc(bg || "#AFC3E6")};color:${dark ? "#F6F3EC" : "#1C2342"}"><span style="width:64px;height:64px;opacity:.7">${icon(glyph)}</span></div>`;
 
 const RENDER = {
+  music: m => head(m) + window.MUSIC.render(m),
   about(m) { const d = m.data || {};
     if (m.style === "letter") return head(m) + `<div class="letter"><p class="hand">${esc(d.greet || "你好呀，")}</p>${(d.bio ? [d.bio] : []).concat(d.more || []).map(p => `<p>${esc(p)}</p>`).join("")}${(d.profile || []).length ? `<p>${d.profile.map(([k, v]) => `<b>${esc(k)}</b>：${esc(v)}`).join("　")}</p>` : ""}<p class="sign">— ${esc(SITE.name || "")}</p></div>`;
     const st = (d.stickers || []).slice(0, 4).map((s, i) => `<div class="st s${i + 1}"><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div>`).join("");
@@ -1625,6 +1710,7 @@ const RENDER = {
 
 /* ---------- 交互初始化 ---------- */
 const INIT = {
+  music: (m, root) => window.MUSIC.bind(root),
   menu(m, root) { root.querySelectorAll("[data-full]").forEach(b => b.addEventListener("click", () => lightbox(b.dataset.full, b.dataset.cap || "")));
     root.querySelectorAll("[data-order]").forEach(b => b.addEventListener("click", () => { if (window.COOK && window.COOK.canCook()) { goTo("home"); setTimeout(() => window.COOK.order(b.dataset.order), 500); return; }
       const u = new URL(location.href); u.searchParams.set("room", "yard"); u.searchParams.set("order", b.dataset.order); u.searchParams.delete("open"); location.replace(u); })); },
@@ -2503,7 +2589,7 @@ async function boot3D() {
     Object.values(items).forEach(it => { const v = it.anchor.clone(); v.y += it.h * .14; v.project(camera); const vis = v.z < 1; let x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; x = Math.max(70, Math.min(W - 70, x)); y = Math.max(top, Math.min(bottom, y)); tagPos.push({ it, x, y, vis }); });
     for (let pass = 0; pass < 3; pass++) for (let i = 0; i < tagPos.length; i++) for (let j = i + 1; j < tagPos.length; j++) { const a = tagPos[i], b = tagPos[j]; const gap = W < 760 ? 58 : 76; if (Math.abs(a.y - b.y) < 36 && Math.abs(a.x - b.x) < gap) { const push = (gap - Math.abs(a.x - b.x)) / 2 + .5, s = a.x <= b.x ? -1 : 1; a.x += s * push; b.x -= s * push; } }
     tagPos.forEach(p => { p.it.tag.style.translate = `${p.x}px ${p.y}px`; p.it.tag.style.opacity = p.vis ? "" : "0"; p.it.tag.classList.toggle("on", hoverId === p.it.m.id || focusId === p.it.m.id); });
-    window.PLAY.place((el, px, py, pz) => { const v = new T.Vector3(px, py, pz).project(camera); el.style.translate = `${Math.max(56, Math.min(W - 56, (v.x * .5 + .5) * W))}px ${Math.max(top, Math.min(bottom, (-v.y * .5 + .5) * H))}px`; });
+    window.PLAY.place((el, px, py, pz) => { const v = new T.Vector3(px, py, pz).project(camera); el.style.translate = `${Math.max(56, Math.min(W - 56, (v.x * .5 + .5) * W - (W < 760 ? 18 : 0)))}px ${Math.max(top, Math.min(bottom, (-v.y * .5 + .5) * H))}px`; });
     // bubble above avatar head
     if (bub.classList.contains("show")) { const v = new T.Vector3(av.position.x, 4.15, av.position.z).project(camera); bub.style.left = (v.x * .5 + .5) * W + "px"; bub.style.top = (-v.y * .5 + .5) * H + "px"; if (performance.now() > bubT || openId) bub.classList.remove("show"); }
   }

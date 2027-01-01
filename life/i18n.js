@@ -3,6 +3,8 @@
 "use strict";
 window.I18N = (() => {
   const EN = {
+    // 音乐
+    "音乐": "Music", "院子里的唱片机": "The record player in the yard", "书房里的唱片机": "The record player in the study", "我喜欢的歌，慢慢往里加。": "Songs I like. More to come.", "任性": "Willful", "五月天": "Mayday", "电视剧《难哄》主题曲": "Theme song of the TV series The First Frost", "放这张": "Play", "停下": "Stop", "停": "Stop", "在 YouTube 打开 ↗": "Open on YouTube ↗", "去 YouTube 打开 ↗": "Open on YouTube ↗", "点一张唱片，放到这里": "Pick a record to play it here", "音乐由 YouTube 播放，点了才会连接。": "Music plays through YouTube, which loads only after you press play.", "YouTube 服务条款": "YouTube Terms of Service", "Google 隐私政策": "Google Privacy Policy", "正在放唱片…": "Dropping the needle…", "正在播放": "Now playing", "连不上 YouTube。有些地区打不开，可以换个网络再试。": "Can't reach YouTube. It is blocked in some regions; try another network.", "这首现在不能在这里放。": "This song can't be played here right now.",
     // 首页
     "hi，我是 Ryan，欢迎来我的周末小院 ↘": "hi, I'm Ryan. Come on in ↘",
     "下班以后，<mark>认真</mark>生活。": "Off the clock, <mark>all in</mark> on life.",
