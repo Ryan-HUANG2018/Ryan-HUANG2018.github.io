@@ -112,7 +112,7 @@ window.STUDY = (() => {
   const LAYOUT = { avatarAt: [2.25, .02, .95], name: "暖光书房", loading: "正在点蜡烛…", colors: { walls: "both", night: true }, props: [
     { kind: "sofa", x: -2.1, z: -4.15 }, { kind: "sofa", x: -4.35, z: -1.35, rot: Math.PI / 2 }, { key: "camera", kind: "coffee", for: ["works"], x: -1.75, z: -1.45, rot: .06 },
     { kind: "palm", x: -4.55, z: -4.5 }, { key: "fridge", kind: "bookcase", for: ["about"], x: 1.25, z: -4.55, top: 1 },
-    { key: "desk", kind: "study_desk", for: ["custom"], x: 4.15, z: -3.55 }, { key: "mail", kind: "typewriter", for: ["contact"], x: -4.55, z: 2.0, rot: 1.05 }, { key: "map", kind: "globe", for: ["travel"], x: -.9, z: 3.9 } ] };
+    { key: "desk", kind: "study_desk", for: ["custom"], x: 4.15, z: -3.55 }, { key: "mail", kind: "typewriter", for: ["contact"], x: -4.55, z: 2.0, rot: 1.05 }, { key: "map", kind: "globe", for: ["travel"], x: -.9, z: 3.9 }, { key: "record", kind: "record", for: ["music"], x: -4.3, z: 4.25, rot: Math.PI / 2, size: .9 } ] };
 
   /* 场景选择：?room=study / ?room=yard，或者记住上次选的；默认是小院 */
   const q = (location.search.match(/[?&]room=(study|yard)\b/) || [])[1]; let saved = null; try { saved = localStorage.getItem("life-room"); if (q) localStorage.setItem("life-room", q); } catch (e) {}
